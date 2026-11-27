@@ -1,27 +1,30 @@
+/* Article Card: styled after jackson.com educational resource cards */
 .article-card > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 40px 30px;
 }
 
 .article-card .article-card-item {
+  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  background-color: var(--brand-sand);
+  color: var(--text-color);
 }
 
 .article-card .article-card-image {
   line-height: 0;
+  box-shadow: 0 -37px 65px -66px #000;
 }
 
 .article-card .article-card-image img {
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
 }
 
@@ -29,24 +32,51 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 8px;
-  padding: 16px;
+  padding: 15px;
+  font-size: var(--body-font-size-xs);
+  line-height: 22px;
 }
 
 .article-card .article-card-meta {
   display: flex;
   flex-wrap: wrap;
+  justify-content: space-between;
   gap: 4px 12px;
-  font-size: var(--body-font-size-xs, 14px);
-  text-transform: uppercase;
 }
 
 .article-card .article-card-meta p {
   margin: 0;
 }
 
+.article-card .article-card-meta .article-card-category {
+  padding: 4px;
+  background-color: var(--brand-plum);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+/* with an image, the category sits on its top-left corner like on jackson.com */
+.article-card .article-card-item:has(.article-card-image) .article-card-meta .article-card-category {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.article-card .article-card-meta .article-card-date {
+  margin-left: auto;
+  color: var(--brand-gray-meta);
+  text-align: right;
+}
+
 .article-card .article-card-title {
-  margin: 0;
+  margin: 0 0 15px;
+  color: var(--brand-red);
+  font-family: var(--heading-font-family);
+  font-size: var(--heading-font-size-s);
+  font-weight: 700;
+  line-height: 26px;
 }
 
 .article-card .article-card-excerpt {
@@ -62,7 +92,17 @@
 .article-card .article-card-excerpt .article-card-link {
   margin: auto 0 0;
   padding-top: 8px;
+}
+
+.article-card .article-card-link a:any-link {
+  color: var(--brand-red);
   font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.article-card .article-card-link a:any-link:hover {
+  text-decoration-thickness: 2px;
 }
 
 @media (width >= 600px) {

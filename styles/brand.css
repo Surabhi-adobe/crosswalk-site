@@ -1,0 +1,65 @@
+/* Brand tokens extracted from https://www.jackson.com/ */
+:root {
+  /* brand palette */
+  --brand-red: #eb0028;
+  --brand-plum: #5c2642;
+  --brand-plum-dark: #3b052e;
+  --brand-sand: #f1ece9;
+  --brand-taupe: #dbcfc7;
+  --brand-gray: #474546;
+  --brand-gray-meta: #6b6b6b;
+  --brand-border: #cccbcb;
+  --brand-border-light: #dadada;
+
+  /* colors */
+  --background-color: #fff;
+  --light-color: var(--brand-sand);
+  --dark-color: var(--brand-plum-dark);
+  --text-color: #000;
+  --heading-color: var(--brand-plum);
+  --link-color: var(--brand-red);
+  --link-hover-color: var(--brand-red);
+
+  /* fonts: Apercu and Superior Title are licensed; free look-alikes load as fallbacks */
+  --body-font-family: apercu, "DM Sans", dm-sans-fallback, verdana, sans-serif;
+  --heading-font-family: "Superior Title", "Source Serif 4", source-serif-fallback, georgia, serif;
+
+  /* body sizes */
+  --body-font-size-m: 17px;
+  --body-font-size-s: 16px;
+  --body-font-size-xs: 14px;
+  --body-line-height: 1.5;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 36px;
+  --heading-font-size-xl: 28px;
+  --heading-font-size-l: 24px;
+  --heading-font-size-m: 20px;
+  --heading-font-size-s: 18px;
+  --heading-font-size-xs: 16px;
+
+  /* spacing */
+  --section-spacing: 40px;
+  --content-max-width: 1260px;
+
+  /* nav height */
+  --nav-height: 76px;
+}
+
+@media (width >= 900px) {
+  :root {
+    /* body sizes */
+    --body-font-size-m: 19px;
+    --body-font-size-s: 16px;
+    --body-font-size-xs: 14px;
+    --body-line-height: 1.368; /* 26px at 19px */
+
+    /* heading sizes (desktop) */
+    --heading-font-size-xxl: 46px;
+    --heading-font-size-xl: 40px;
+    --heading-font-size-l: 34px;
+    --heading-font-size-m: 24px;
+    --heading-font-size-s: 20px;
+    --heading-font-size-xs: 16px;
+  }
+}
