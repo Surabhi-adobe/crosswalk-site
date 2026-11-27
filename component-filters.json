@@ -15,7 +15,23 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "feature-card",
+      "article-card",
+      "accordion",
+      "tabs"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "article-card",
+    "components": [
+      "article-card-item"
     ]
   },
   {
@@ -37,6 +53,18 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "feature-card",
+    "components": [
+      "feature-card-item"
+    ]
+  },
+  {
+    "id": "tabs",
+    "components": [
+      "tabs-item"
     ]
   }
 ]

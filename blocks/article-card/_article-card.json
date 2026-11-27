@@ -1,0 +1,103 @@
+{
+  "definitions": [
+    {
+      "title": "Article Card",
+      "id": "article-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Article Card",
+              "filter": "article-card"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Article Card Item",
+      "id": "article-card-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Article Card Item",
+              "model": "article-card-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "article-card-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "imageAlt",
+          "label": "Image Alt Text",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "meta_category",
+          "label": "Category",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "meta_date",
+          "label": "Date",
+          "value": ""
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "label": "Title",
+          "value": ""
+        },
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "body_excerpt",
+          "label": "Excerpt",
+          "value": ""
+        },
+        {
+          "component": "aem-content",
+          "name": "body_link",
+          "label": "Read More Link"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "body_linkText",
+          "label": "Read More Text",
+          "value": "Read more"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "article-card",
+      "components": [
+        "article-card-item"
+      ]
+    }
+  ]
+}

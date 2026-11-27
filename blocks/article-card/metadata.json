@@ -1,0 +1,11 @@
+{
+  "variantName": "article-card",
+  "baseBlock": "cards",
+  "canonicalModel": "article-card-item",
+  "visualCharacteristics": "Responsive grid (1/2/3 columns) of article teaser cards: 16:9 image on top, category and date line, title, excerpt and a read-more link pinned to the bottom.",
+  "contentPattern": "Container block; one row per article with cells: image | meta (category, date) | title | body (excerpt richtext + read-more link).",
+  "options": [],
+  "usage": "Blog, news or resource listings and related-article rails.",
+  "reuseGuidance": "Use for editorial teasers. For feature/benefit grids with icons use feature-card.",
+  "memberVariantIds": []
+}

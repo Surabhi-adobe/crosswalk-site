@@ -1,0 +1,58 @@
+.tabs .tabs-list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid #dadada;
+  scrollbar-width: thin;
+}
+
+.tabs .tabs-tab {
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 12px 16px;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tabs .tabs-tab[aria-selected="true"] {
+  border-bottom-color: currentcolor;
+}
+
+.tabs .tabs-tab:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+.tabs .tabs-panel {
+  padding: 24px 0;
+}
+
+.tabs .tabs-panel[hidden] {
+  display: none;
+}
+
+.tabs .tabs-panel:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: 2px;
+}
+
+.tabs .tabs-panel-content > :first-child {
+  margin-top: 0;
+}
+
+.tabs .tabs-panel-content > :last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 900px) {
+  .tabs .tabs-tab {
+    padding: 16px 24px;
+  }
+}

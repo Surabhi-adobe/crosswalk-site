@@ -1,0 +1,68 @@
+.feature-card > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.feature-card .feature-card-item {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+}
+
+.feature-card .feature-card-image {
+  line-height: 0;
+}
+
+.feature-card .feature-card-image img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.feature-card .feature-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 8px;
+}
+
+.feature-card .feature-card-title {
+  margin: 0;
+}
+
+.feature-card .feature-card-description p {
+  margin: 0;
+}
+
+.feature-card .feature-card-cta {
+  margin-top: auto;
+}
+
+.feature-card .feature-card-cta p {
+  margin: 0;
+}
+
+/* option: centered */
+.feature-card.centered .feature-card-item {
+  align-items: center;
+  text-align: center;
+}
+
+@media (width >= 600px) {
+  .feature-card > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .feature-card > ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

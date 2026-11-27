@@ -1,0 +1,16 @@
+{
+  "variantName": "feature-card",
+  "baseBlock": "cards",
+  "canonicalModel": "feature-card-item",
+  "visualCharacteristics": "Responsive grid (1/2/3 columns) of bordered cards, each with a small icon or image, a heading, a short description and an optional button link.",
+  "contentPattern": "Container block; one row per card with cells: image (icon) | title | description (richtext) | link.",
+  "options": [
+    {
+      "class": "centered",
+      "label": "Centered"
+    }
+  ],
+  "usage": "Highlight product features, services or benefits in a scannable grid.",
+  "reuseGuidance": "Use for icon-led feature lists. For editorial teasers with category/date use article-card; for large image cards use cards.",
+  "memberVariantIds": []
+}

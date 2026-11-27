@@ -1,0 +1,20 @@
+{
+  "variantName": "accordion",
+  "baseBlock": "accordion",
+  "canonicalModel": "accordion-item",
+  "visualCharacteristics": "Vertical stack of bordered expandable panels, each with a label row and a chevron indicator; body revealed on expand.",
+  "contentPattern": "Container block; one row per item with cells: label | body (richtext). Rendered as native details/summary.",
+  "options": [
+    {
+      "class": "single",
+      "label": "Only one item open at a time"
+    },
+    {
+      "class": "open-first",
+      "label": "First item open on load"
+    }
+  ],
+  "usage": "FAQs and long content that should be collapsed by default.",
+  "reuseGuidance": "Use when content is read selectively. For switching between peer views of equal importance use tabs.",
+  "memberVariantIds": []
+}

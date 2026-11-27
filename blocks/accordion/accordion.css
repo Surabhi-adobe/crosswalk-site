@@ -1,0 +1,71 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.accordion .accordion-item {
+  border: 1px solid #dadada;
+  background-color: var(--background-color);
+}
+
+.accordion .accordion-item-label {
+  position: relative;
+  display: block;
+  padding: 16px 48px 16px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 600;
+}
+
+.accordion .accordion-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion .accordion-item-label > :first-child {
+  margin-top: 0;
+}
+
+.accordion .accordion-item-label > :last-child {
+  margin-bottom: 0;
+}
+
+.accordion .accordion-item-label::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-75%) rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.accordion .accordion-item[open] > .accordion-item-label::after {
+  transform: translateY(-25%) rotate(225deg);
+}
+
+.accordion .accordion-item-label:focus-visible {
+  outline: 2px solid currentcolor;
+  outline-offset: -2px;
+}
+
+.accordion .accordion-item-body {
+  padding: 0 16px 16px;
+}
+
+.accordion .accordion-item-body > :first-child {
+  margin-top: 0;
+}
+
+.accordion .accordion-item-body > :last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .accordion-item-label::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "variantName": "tabs",
+  "baseBlock": "tabs",
+  "canonicalModel": "tabs-item",
+  "visualCharacteristics": "Horizontal, scrollable tab list with an underline on the active tab; one content panel visible at a time.",
+  "contentPattern": "Container block; one row per tab with cells: tab label | tab content (richtext).",
+  "options": [],
+  "usage": "Switch between peer content groups (e.g. product variants, plans, audiences) in the same space.",
+  "reuseGuidance": "Use for 2-6 peer panels. For many items or FAQ-style content use accordion.",
+  "memberVariantIds": []
+}

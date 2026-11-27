@@ -50,7 +50,11 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "feature-card",
+        "article-card",
+        "accordion",
+        "tabs"
       ]
     }
   ]
