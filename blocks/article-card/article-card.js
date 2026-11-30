@@ -16,17 +16,78 @@ function optimizeImages(root) {
   });
 }
 
+/**
+ * Links to other sites and to PDFs open in a new tab, as on jackson.com.
+ * @param {string} href the resolved link URL
+ * @returns {boolean} whether the link should open in a new tab
+ */
+function opensInNewTab(href) {
+  try {
+    const url = new URL(href, window.location.href);
+    if (!/^https?:$/.test(url.protocol)) return false;
+    return url.origin !== window.location.origin || /\.pdf$/i.test(url.pathname);
+  } catch {
+    return false;
+  }
+}
+
 const isEmpty = (el) => !el || (!el.textContent.trim() && !el.querySelector('picture, img'));
 
+const looksLikeDate = (text) => /\d/.test(text) && !Number.isNaN(Date.parse(text));
+
 /**
- * Article card block: a grid of article teasers.
- * Row cells (by position): image | meta (category, date) | title | body (excerpt, read-more link)
+ * Marks the category and date paragraphs of the meta cell.
+ * Two paragraphs: category then date. One paragraph: a date-like text is the date.
+ * @param {Element} metaCell the meta cell
+ */
+function decorateMeta(metaCell) {
+  // a single plain-text field is delivered as bare text: wrap it so it can be classed
+  if (!metaCell.querySelector(':scope > p') && metaCell.textContent.trim()) {
+    const p = document.createElement('p');
+    p.append(...metaCell.childNodes);
+    metaCell.append(p);
+  }
+  const parts = [...metaCell.querySelectorAll(':scope > p')];
+  if (parts.length >= 2) {
+    parts[0].classList.add('article-card-category');
+    parts[1].classList.add('article-card-date');
+  } else if (parts.length === 1) {
+    parts[0].classList.add(looksLikeDate(parts[0].textContent.trim())
+      ? 'article-card-date'
+      : 'article-card-category');
+  }
+}
+
+/**
+ * Removes the trailing link-only paragraph of the body cell and returns its link.
+ * @param {Element} bodyCell the body cell
+ * @returns {HTMLAnchorElement|null} the card link
+ */
+function extractCardLink(bodyCell) {
+  if (!bodyCell) return null;
+  const paragraphs = [...bodyCell.querySelectorAll(':scope > p')].reverse();
+  const linkParagraph = paragraphs.find((p) => {
+    const a = p.querySelector('a[href]');
+    return a && p.textContent.trim() === a.textContent.trim();
+  });
+  if (!linkParagraph) return null;
+  const link = linkParagraph.querySelector('a[href]');
+  linkParagraph.remove();
+  return link;
+}
+
+/**
+ * Article card block, modelled on the jackson.com "Article library" cards:
+ * the whole card is one link to the article; the category sits on the image,
+ * the date is right-aligned above the title, followed by the excerpt.
+ * Row cells (by position): image | meta (category, date) | title | body (excerpt, card link)
  * Rows with fewer cells are matched by content: the picture cell is the image,
- * the first heading becomes the title, a trailing link-only paragraph the read-more.
+ * the first heading becomes the title, a trailing link-only paragraph the card link.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
   const ul = document.createElement('ul');
+  ul.className = 'article-card-list';
 
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
@@ -47,22 +108,37 @@ export default function decorate(block) {
       metaCell = rest.find((cell) => cell !== titleCell && cell !== bodyCell);
     }
 
+    const link = extractCardLink(bodyCell);
+    const card = document.createElement(link ? 'a' : 'div');
+    card.className = 'article-card-link';
+    if (link) {
+      card.href = link.href;
+      if (link.target) card.target = link.target;
+      if (opensInNewTab(card.href)) {
+        card.target = '_blank';
+        card.rel = 'noopener';
+      }
+      moveInstrumentation(link, card);
+    }
+
+    const media = document.createElement('div');
+    media.className = 'article-card-media';
     if (imageCell && !isEmpty(imageCell)) {
       imageCell.className = 'article-card-image';
-      li.append(imageCell);
+      media.append(imageCell);
     }
 
     const content = document.createElement('div');
     content.className = 'article-card-content';
 
     if (!isEmpty(metaCell)) {
+      decorateMeta(metaCell);
+      const category = metaCell.querySelector('.article-card-category');
+      // the category badge sits on the image corner when there is an image
+      const badgeOnImage = category && media.children.length > 0;
+      if (badgeOnImage) media.prepend(category);
       metaCell.className = 'article-card-meta';
-      const parts = metaCell.querySelectorAll(':scope > p');
-      if (parts.length === 2) {
-        parts[0].classList.add('article-card-category');
-        parts[1].classList.add('article-card-date');
-      }
-      content.append(metaCell);
+      if (!isEmpty(metaCell)) content.append(metaCell);
     }
 
     if (!isEmpty(titleCell)) {
@@ -81,18 +157,14 @@ export default function decorate(block) {
 
     if (!isEmpty(bodyCell)) {
       bodyCell.className = 'article-card-excerpt';
-      // last link-only paragraph becomes the read-more link
-      const last = bodyCell.querySelector(':scope > p:last-child');
-      const link = last?.querySelector('a');
-      if (link && last.textContent.trim() === link.textContent.trim()) {
-        last.className = 'article-card-link';
-        link.classList.remove('button');
-        last.classList.remove('button-container');
-      }
+      // a card is a single link: unwrap any links left in the excerpt
+      bodyCell.querySelectorAll('a').forEach((a) => a.replaceWith(...a.childNodes));
       content.append(bodyCell);
     }
 
-    li.append(content);
+    if (media.children.length) card.append(media);
+    card.append(content);
+    li.append(card);
     ul.append(li);
   });
 
