@@ -1,0 +1,262 @@
+/* Product Line Card: styled after jackson.com .product-line-card.base-version */
+.product-line-card .product-line-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 20px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+}
+
+.product-line-card .product-line-card-item {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 50px;
+  background-color: var(--brand-sand);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.product-line-card .product-line-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.product-line-card .product-line-card-title {
+  margin: 0 0 10px;
+  padding-bottom: 10px;
+  border-bottom: 4px solid var(--brand-red);
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 20.8px;
+}
+
+.product-line-card .product-line-card-description {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding-bottom: 20px;
+  text-align: left;
+}
+
+.product-line-card .product-line-card-description p,
+.product-line-card .product-line-card-description ul,
+.product-line-card .product-line-card-description ol {
+  margin: 0;
+}
+
+.product-line-card .product-line-card-description sup {
+  font-size: 75%;
+  line-height: 0;
+}
+
+.product-line-card .product-line-card-cta p {
+  margin: 0;
+}
+
+/* arrow CTA (jackson.com .cta-arrow-button) */
+.product-line-card .product-line-card-cta a:any-link {
+  position: relative;
+  display: block;
+  margin: 0;
+  padding: 3px 0 0 22px;
+  color: var(--text-color);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-transform: uppercase;
+}
+
+.product-line-card .product-line-card-cta a:any-link::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  background-color: var(--brand-red);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10.75' fill='none' stroke='%23000' stroke-width='2.5'/%3E%3Cpath d='M11.6 6.6a1 1 0 0 1 1.4 0l4.7 4.7a1 1 0 0 1 0 1.4L13 17.4a1 1 0 1 1-1.4-1.4l3-3H7a1 1 0 1 1 0-2h7.6l-3-3a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.product-line-card .product-line-card-cta a:visited {
+  color: var(--brand-plum);
+}
+
+.product-line-card .product-line-card-cta a:any-link:hover,
+.product-line-card .product-line-card-cta a:any-link:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+@media (width >= 479px) {
+  .product-line-card .product-line-card-item {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .product-line-card .product-line-card-title {
+    line-height: 26px;
+  }
+
+  .product-line-card .product-line-card-cta a:any-link::before {
+    top: 7px;
+  }
+}
+
+/* jackson.com insets the cards 20px; on phones the section padding already does */
+@media (width >= 600px) {
+  .product-line-card .product-line-card-list {
+    padding: 20px;
+  }
+}
+
+/* two columns above 900px, like jackson.com (cards are 50% - 45px wide) */
+@media (width > 900px) {
+  .product-line-card .product-line-card-list {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 20px 25px;
+  }
+}
+
+/*
+ * Compact variant: styled after jackson.com .product-line-card.v1
+ * (financial-professional pages). White cards, 318px wide in a wrapping row
+ * (4 per row at 1440px), the whole card is one link with a red circled arrow.
+ */
+.product-line-card.compact {
+  --product-line-card-bg: #fff;
+  --product-line-card-accent-dark: #760014;
+}
+
+.product-line-card.compact .product-line-card-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 318px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.product-line-card.compact .product-line-card-item {
+  position: relative;
+  padding: 0;
+  background-color: transparent;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.product-line-card.compact .product-line-card-card-link,
+.product-line-card.compact .product-line-card-card-link:hover {
+  display: flex;
+  flex: 1 1 auto;
+  color: var(--text-color);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.product-line-card.compact .product-line-card-card-link:focus-visible {
+  outline: auto 1px;
+  outline-offset: 5px;
+}
+
+.product-line-card.compact .product-line-card-content {
+  padding: 60px 32px 40px;
+  background-color: var(--product-line-card-bg);
+  color: var(--text-color);
+}
+
+/* red circled arrow, top right */
+.product-line-card.compact .product-line-card-card-link .product-line-card-content::after {
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--brand-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11.5M8.5 3l5 5-5 5' fill='none' stroke='%23fff' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px 14px no-repeat;
+}
+
+.product-line-card.compact .product-line-card-card-link:hover .product-line-card-content,
+.product-line-card.compact .product-line-card-card-link:focus .product-line-card-content {
+  padding-left: 24px;
+  border-left: 8px solid var(--product-line-card-accent-dark);
+}
+
+.product-line-card.compact .product-line-card-card-link:hover .product-line-card-content::after,
+.product-line-card.compact .product-line-card-card-link:focus .product-line-card-content::after {
+  background-color: var(--product-line-card-accent-dark);
+}
+
+.product-line-card.compact .product-line-card-title {
+  width: 220px;
+  max-width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+}
+
+/* phones/tablets show three lines of description, like jackson.com */
+.product-line-card.compact .product-line-card-description {
+  display: -webkit-box;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* above 768px: fixed 318px cards, left aligned, wrapping */
+@media (width > 768px) {
+  .product-line-card.compact .product-line-card-list {
+    grid-template-columns: repeat(auto-fill, 318px);
+    max-width: none;
+    padding: 0;
+  }
+
+  .product-line-card.compact .product-line-card-content {
+    padding: 136px 40px 40px;
+  }
+
+  .product-line-card.compact .product-line-card-card-link .product-line-card-content::after {
+    top: 40px;
+    right: 40px;
+  }
+
+  .product-line-card.compact .product-line-card-card-link:hover .product-line-card-content,
+  .product-line-card.compact .product-line-card-card-link:focus .product-line-card-content {
+    padding-left: 32px;
+  }
+
+  .product-line-card.compact .product-line-card-title {
+    width: auto;
+    font-size: 22px;
+    line-height: 32px;
+  }
+
+  .product-line-card.compact .product-line-card-description {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+    line-clamp: none;
+  }
+}
+
+/* four cards per row at 1440px (the section content is narrower than jackson.com's 1344px row) */
+@media (width >= 1440px) {
+  .product-line-card.compact .product-line-card-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
