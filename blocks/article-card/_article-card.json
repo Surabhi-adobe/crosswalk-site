@@ -80,14 +80,8 @@
         {
           "component": "aem-content",
           "name": "body_link",
-          "label": "Read More Link"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "body_linkText",
-          "label": "Read More Text",
-          "value": "Read more"
+          "label": "Card Link",
+          "description": "The whole card links here"
         }
       ]
     }

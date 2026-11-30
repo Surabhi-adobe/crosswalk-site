@@ -1,31 +1,97 @@
-/* Article Card: styled after jackson.com educational resource cards */
-.article-card > ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 40px 30px;
+/* Article Card: replicates the jackson.com "Article library" resource cards */
+
+/* jackson.com lays the cards out in a 1480px column (20px gutters); widen this block's section */
+main > .section > .article-card-wrapper {
+  max-width: 1480px;
+  padding: 0 20px;
 }
 
+.article-card .article-card-list {
+  list-style: none;
+  margin: 20px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* fixed 430px cards that wrap and centre; cards in a row share the tallest height */
 .article-card .article-card-item {
-  position: relative;
+  display: flex;
+  flex: 0 1 430px;
+  min-width: 260px;
+  max-width: 430px;
+  margin: 20px 15px 0;
+  padding: 30px 10px 10px;
+}
+
+.article-card .article-card-link {
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  width: 100%;
   background-color: var(--brand-sand);
-  color: var(--text-color);
+  color: #333;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 26px;
+  text-decoration: none;
+}
+
+.article-card a.article-card-link:any-link {
+  color: #333;
+  text-decoration: none;
+}
+
+.article-card a.article-card-link:focus-visible {
+  outline: 2px solid var(--brand-plum);
+  outline-offset: 2px;
+}
+
+.article-card .article-card-media {
+  position: relative;
+  box-shadow: 0 -37px 65px -66px #000;
 }
 
 .article-card .article-card-image {
   line-height: 0;
-  box-shadow: 0 -37px 65px -66px #000;
 }
 
 .article-card .article-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 3 / 2;
+  height: auto;
+  aspect-ratio: 410 / 273;
   object-fit: cover;
+}
+
+/* hover / focus: the image fades into the card background (no transition, like the source) */
+.article-card a.article-card-link:hover .article-card-image img,
+.article-card a.article-card-link:focus .article-card-image img {
+  opacity: 0.6;
+}
+
+@media (pointer: coarse) {
+  .article-card a.article-card-link:hover .article-card-image img,
+  .article-card a.article-card-link:focus .article-card-image img {
+    opacity: 1;
+  }
+}
+
+.article-card .article-card-category {
+  margin: 0;
+  padding: 4px;
+  background-color: var(--brand-plum);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 26px;
+}
+
+.article-card .article-card-media .article-card-category {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
 }
 
 .article-card .article-card-content {
@@ -40,7 +106,7 @@
 .article-card .article-card-meta {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  align-items: center;
   gap: 4px 12px;
 }
 
@@ -49,22 +115,11 @@
 }
 
 .article-card .article-card-meta .article-card-category {
-  padding: 4px;
-  background-color: var(--brand-plum);
-  color: #fff;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 26px;
-}
-
-/* with an image, the category sits on its top-left corner like on jackson.com */
-.article-card .article-card-item:has(.article-card-image) .article-card-meta .article-card-category {
-  position: absolute;
-  top: 0;
-  left: 0;
+  align-self: flex-start;
 }
 
 .article-card .article-card-meta .article-card-date {
+  min-height: 22px;
   margin-left: auto;
   color: var(--brand-gray-meta);
   text-align: right;
@@ -74,7 +129,7 @@
   margin: 0 0 15px;
   color: var(--brand-red);
   font-family: var(--heading-font-family);
-  font-size: var(--heading-font-size-s);
+  font-size: 20px;
   font-weight: 700;
   line-height: 26px;
 }
@@ -82,37 +137,21 @@
 .article-card .article-card-excerpt {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: 8px;
+  color: #000;
 }
 
 .article-card .article-card-excerpt p {
-  margin: 0 0 8px;
-}
-
-.article-card .article-card-excerpt .article-card-link {
-  margin: auto 0 0;
-  padding-top: 8px;
-}
-
-.article-card .article-card-link a:any-link {
-  color: var(--brand-red);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-}
-
-.article-card .article-card-link a:any-link:hover {
-  text-decoration-thickness: 2px;
+  margin: 0;
 }
 
 @media (width >= 600px) {
-  .article-card > ul {
-    grid-template-columns: repeat(2, 1fr);
+  .article-card .article-card-list {
+    margin-top: 0;
   }
-}
 
-@media (width >= 900px) {
-  .article-card > ul {
-    grid-template-columns: repeat(3, 1fr);
+  .article-card .article-card-item {
+    margin-top: 40px;
+    padding: 0;
   }
 }

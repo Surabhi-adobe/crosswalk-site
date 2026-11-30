@@ -2,10 +2,11 @@
   "variantName": "article-card",
   "baseBlock": "cards",
   "canonicalModel": "article-card-item",
-  "visualCharacteristics": "Responsive grid (1/2/3 columns) of article teaser cards: 16:9 image on top, category and date line, title, excerpt and a read-more link pinned to the bottom.",
-  "contentPattern": "Container block; one row per article with cells: image | meta (category, date) | title | body (excerpt richtext + read-more link).",
+  "visualCharacteristics": "jackson.com Article library cards: centred, wrapping row of fixed 430px sand (#f1ece9) cards (3 per row at >=1420px, 2 at >=940px, 1 below), equal height per row. 410:273 image with a plum category badge on its top-left corner and a soft top shadow; right-aligned grey date, red Superior Title 20px title, 14px semibold black excerpt. The whole card is one link; on hover/focus the image fades to 60% opacity (not on touch devices).",
+  "contentPattern": "Container block; one row per article with cells: image | meta (category, date) | title | body (excerpt richtext + card link, which becomes the whole-card link).",
   "options": [],
   "usage": "Blog, news or resource listings and related-article rails.",
   "reuseGuidance": "Use for editorial teasers. For feature/benefit grids with icons use feature-card.",
-  "memberVariantIds": []
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.jackson.com/your-financial-future/educational-resources.html"
 }
