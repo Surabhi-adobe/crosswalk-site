@@ -43,14 +43,59 @@ function buildTitle(cell) {
 }
 
 /**
+ * Accessible name for a whole-card link: the authored Link Title, else the
+ * Link Text (ignored when it is only the URL, which xwalk renders when empty).
+ * @param {HTMLAnchorElement} a authored link
+ * @returns {string} name or empty string
+ */
+function linkName(a) {
+  const title = (a.getAttribute('title') || '').trim();
+  if (title) return title;
+  const text = a.textContent.trim();
+  if (!text || text === a.getAttribute('href') || text === a.href || /^(https?:)?\/\//i.test(text)) return '';
+  return text;
+}
+
+/**
+ * Compact variant: turns the item content into one card-wide link.
+ * Other-site and PDF links open in a new tab.
+ * @param {Element} li card item
+ * @param {Element} content title + description wrapper
+ * @param {Element} ctaCell authored link cell (optional)
+ */
+function buildCardLink(li, content, ctaCell) {
+  const authored = ctaCell?.querySelector('a[href]');
+  if (!authored) {
+    li.append(content);
+    return;
+  }
+  // a fresh anchor, so the link cell's editor instrumentation does not wrap the text fields
+  const a = document.createElement('a');
+  a.className = 'product-line-card-card-link';
+  a.href = authored.getAttribute('href');
+  const name = linkName(authored);
+  if (name) a.setAttribute('aria-label', name);
+  a.append(content);
+  const url = new URL(a.href, window.location.href);
+  if (url.origin !== window.location.origin || /\.pdf$/i.test(url.pathname)) {
+    a.target = '_blank';
+    a.rel = 'noopener';
+  }
+  li.append(a);
+}
+
+/**
  * Product line card block: a grid of sand-coloured product teasers with a
  * red-underlined serif title, a description and an arrow CTA pinned to the bottom.
+ * Variant "compact": white cards with a bold sans title, where the whole card
+ * is a single link marked by a red circled arrow.
  * Row cells (by position): title | description | link
  * Rows with fewer cells are matched by content: a heading cell is the title,
  * a link-only cell the CTA.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
+  const compact = block.classList.contains('compact');
   const ul = document.createElement('ul');
   ul.className = 'product-line-card-list';
 
@@ -83,6 +128,13 @@ export default function decorate(block) {
       descCell.className = 'product-line-card-description';
       content.append(descCell);
     }
+
+    if (compact) {
+      buildCardLink(li, content, ctaCell);
+      ul.append(li);
+      return;
+    }
+
     li.append(content);
 
     if (ctaCell) {

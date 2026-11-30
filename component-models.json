@@ -377,6 +377,23 @@
     ]
   },
   {
+    "id": "product-line-card",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Style",
+        "valueType": "string",
+        "options": [
+          {
+            "name": "Compact",
+            "value": "compact"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "product-line-card-item",
     "fields": [
       {

@@ -2,10 +2,15 @@
   "variantName": "product-line-card",
   "baseBlock": "cards",
   "canonicalModel": "product-line-card-item",
-  "visualCharacteristics": "Grid of sand-coloured (#f1ece9) product teaser cards, 1 column up to 900px and 2 columns above, 40px gaps, 50px card padding. Each card has a black serif title (24px) with a 4px red full-width underline, a 19px description and an uppercase, underlined CTA with a red circled arrow icon pinned to the bottom of the card.",
-  "contentPattern": "Container block; one row per product line with cells: title | description (richtext) | link (CTA).",
-  "options": [],
-  "usage": "Overview pages listing product lines (e.g. the Annuities page: variable, RILA, fixed index, fixed annuities, closed products), each linking to its detail page.",
+  "visualCharacteristics": "Grid of sand-coloured (#f1ece9) product teaser cards, 1 column up to 900px and 2 columns above, 40px gaps, 50px card padding. Each card has a black serif title (24px) with a 4px red full-width underline, a 19px description and an uppercase, underlined CTA with a red circled arrow icon pinned to the bottom of the card. Variant compact (jackson.com financial-professional .product-line-card.v1): white cards 318px wide in a wrapping, left-aligned row with 24px gaps (4 per row at 1440px, 2 on tablet, 1 centred 318px column at 768px and below); 136px/40px padding (60px/32px on mobile); bold sans title 22px/32px (20px/28px on mobile); 16px/24px description clamped to 3 lines on mobile; a 48px red circled arrow top-right; on hover/focus an 8px dark-red (#760014) left border appears and the arrow darkens.",
+  "contentPattern": "Container block; one row per product line with cells: title | description (richtext) | link (CTA). In the compact variant the link cell is not rendered as a CTA: the whole card (title + description) becomes the link, Link Title/Link Text become its aria-label, and other-site or PDF links open in a new tab (rel=noopener).",
+  "options": [
+    {
+      "class": "compact",
+      "label": "Compact"
+    }
+  ],
+  "usage": "Overview pages listing product lines (e.g. the Annuities page: variable, RILA, fixed index, fixed annuities, closed products), each linking to its detail page. Compact: financial-professional product and resource grids (e.g. Our products, Variable annuities, Annuity calculator and tools, Retirement research reports).",
   "reuseGuidance": "Use for text-only product/category teasers with a single arrow CTA. For icon-led feature grids use feature-card; for editorial teasers with image/date use article-card.",
   "memberVariantIds": []
 }
