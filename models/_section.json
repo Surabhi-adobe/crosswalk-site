@@ -53,6 +53,7 @@
         "fragment",
         "feature-card",
         "article-card",
+        "product-line-card",
         "accordion",
         "tabs"
       ]

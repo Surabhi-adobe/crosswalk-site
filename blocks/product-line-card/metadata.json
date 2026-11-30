@@ -1,0 +1,11 @@
+{
+  "variantName": "product-line-card",
+  "baseBlock": "cards",
+  "canonicalModel": "product-line-card-item",
+  "visualCharacteristics": "Grid of sand-coloured (#f1ece9) product teaser cards, 1 column up to 900px and 2 columns above, 40px gaps, 50px card padding. Each card has a black serif title (24px) with a 4px red full-width underline, a 19px description and an uppercase, underlined CTA with a red circled arrow icon pinned to the bottom of the card.",
+  "contentPattern": "Container block; one row per product line with cells: title | description (richtext) | link (CTA).",
+  "options": [],
+  "usage": "Overview pages listing product lines (e.g. the Annuities page: variable, RILA, fixed index, fixed annuities, closed products), each linking to its detail page.",
+  "reuseGuidance": "Use for text-only product/category teasers with a single arrow CTA. For icon-led feature grids use feature-card; for editorial teasers with image/date use article-card.",
+  "memberVariantIds": []
+}

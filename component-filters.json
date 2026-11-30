@@ -18,6 +18,7 @@
       "fragment",
       "feature-card",
       "article-card",
+      "product-line-card",
       "accordion",
       "tabs"
     ]
@@ -59,6 +60,12 @@
     "id": "feature-card",
     "components": [
       "feature-card-item"
+    ]
+  },
+  {
+    "id": "product-line-card",
+    "components": [
+      "product-line-card-item"
     ]
   },
   {
