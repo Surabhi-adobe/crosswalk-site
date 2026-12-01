@@ -36,13 +36,22 @@ function isIconList(list) {
 }
 
 /**
- * Checks whether a paragraph holds only a linked image.
- * @param {Element} p paragraph
+ * Checks whether an element holds only a linked image: a paragraph with one image link,
+ * or a one-item list with one (authored that way so the image survives in AEM).
+ * @param {Element} el paragraph or list
  * @returns {boolean}
  */
-function isImageLinkParagraph(p) {
-  const link = p.querySelector(':scope > a');
-  return !!link && p.children.length === 1 && !!link.querySelector('img') && !p.textContent.trim();
+function isImageLinkBlock(el) {
+  let holder = el;
+  if (el.tagName === 'UL' || el.tagName === 'OL') {
+    if (el.children.length !== 1) return false;
+    [holder] = el.children;
+  } else if (el.tagName !== 'P') {
+    return false;
+  }
+  const link = holder.querySelector(':scope > a');
+  return !!link && holder.children.length === 1 && !!link.querySelector('img')
+    && !holder.textContent.trim();
 }
 
 /**
@@ -170,7 +179,7 @@ function buildTextSection(source) {
   const inner = document.createElement('div');
   inner.className = 'footer-inner';
   [...source.children].forEach((el) => {
-    if (el.tagName === 'P' && isImageLinkParagraph(el)) el.classList.add('footer-badge');
+    if (isImageLinkBlock(el)) el.classList.add('footer-badge');
     else if (el.tagName === 'P' && isNoticeParagraph(el)) el.classList.add('footer-notice');
     inner.append(el);
   });
@@ -191,7 +200,9 @@ export default async function decorate(block) {
     const section = document.createElement('div');
     section.className = `footer-section footer-section-${index + 1}`;
     const hasHeadedLists = !!source.querySelector(':scope > h1 + ul, :scope > h2 + ul, :scope > h3 + ul, :scope > h4 + ul, :scope > h5 + ul, :scope > h6 + ul');
-    const isIconOnly = [...source.children].some((el) => el.tagName === 'UL' && isIconList(el));
+    // a social-icon list; a lone linked image in a one-item list is a badge, not a link group
+    const isIconOnly = [...source.children]
+      .some((el) => el.tagName === 'UL' && isIconList(el) && !isImageLinkBlock(el));
     if (hasHeadedLists || isIconOnly) {
       section.classList.add('footer-links');
       section.append(buildLinksSection(source));
