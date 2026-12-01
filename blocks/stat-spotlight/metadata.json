@@ -1,0 +1,11 @@
+{
+  "variantName": "stat-spotlight",
+  "baseBlock": "columns",
+  "canonicalModel": "stat-spotlight-item",
+  "visualCharacteristics": "Inset grey #dadada panel (30px 50px padding). Left two thirds: dark plum #3b052e serif h2, black paragraph with superscript footnote marks, a red filled primary button and a white red-outlined secondary button (uppercase 16px/600, 8px 25px, square). Right third: vertical stack of key figures, value in bold plum serif (~24px) with a black label and superscript beneath. Stats sit beside the copy from 600px and drop below it on mobile.",
+  "contentPattern": "Container block. Block fields: text (richtext: h2 + paragraph with sup) | primaryLink + primaryLinkText | secondaryLink + secondaryLinkText. One stat-spotlight-item per figure with cells: value (text) | label (richtext, keeps sup).",
+  "options": [],
+  "usage": "Company proof-point panel pairing a short brand message and two calls to action with headline figures (e.g. \"The Jackson difference\": total assets, U.S. associates, charitable donations).",
+  "reuseGuidance": "Use when a message is supported by two to four key figures. For a plain text-and-image pair use media-highlight; for feature grids use feature-card.",
+  "memberVariantIds": []
+}

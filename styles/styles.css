@@ -262,7 +262,7 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: var(--section-spacing) 0;
 }
 
 main > .section > div {
@@ -273,6 +273,15 @@ main > .section > div {
 
 main > .section:first-of-type {
   margin-top: 0;
+}
+
+/* two full-width panels in a row sit closer together (half the section gap) */
+main > .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container):has(+ .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container)) {
+  margin-bottom: 0;
+}
+
+main > .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container) + .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container) {
+  margin-top: calc(var(--section-spacing) / 2);
 }
 
 @media (width >= 900px) {
@@ -287,4 +296,64 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+/* disclosure: legal text, footnotes and prospectus notices */
+main .section.disclosure {
+  color: var(--disclosure-color);
+  font-family: var(--disclosure-font-family);
+  font-size: var(--body-font-size-s);
+  line-height: 20px;
+}
+
+/* the gap spaces paragraphs (and the editor's paragraph wrappers) 15px apart */
+main .section.disclosure .default-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+main .section.disclosure p {
+  position: relative;
+  margin: 0;
+}
+
+/* lead statements (a single-paragraph disclosure, or an all-bold paragraph) are larger */
+main .section.disclosure p:has(> strong:only-child) {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+main .section.disclosure .default-content-wrapper > p:only-child,
+main .section.disclosure .default-content-wrapper > .prosemirror-editor:only-child p {
+  font-size: 18px;
+  line-height: 22px;
+}
+
+main .section.disclosure strong,
+main .section.disclosure b {
+  font-weight: 600;
+}
+
+main .section.disclosure a:any-link {
+  color: var(--link-color);
+  text-decoration: underline;
+}
+
+/* footnote markers (*, †, 1, 2, 3) hang to the left of the text */
+main .section.disclosure p > sup:first-child {
+  position: absolute;
+  left: -22px;
+  width: 20px;
+  top: 2px;
+  text-align: right;
+}
+
+/* a later disclosure starts below a thin rule */
+main .section.disclosure + .section.disclosure > div:first-child::before {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-bottom: 35px; /* + the 15px column gap = 50px below the rule, as on the source */
+  background-color: var(--disclosure-color);
 }

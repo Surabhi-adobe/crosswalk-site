@@ -1,0 +1,170 @@
+/* Media Highlight: sand panel with text and image, side by side on desktop */
+
+/* jackson.com lays the panel out in a 1480px column with 20px gutters */
+main > .section > .media-highlight-wrapper {
+  max-width: 1480px;
+  padding: 0 20px;
+}
+
+/* mobile: stacked, text first */
+.media-highlight {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: var(--brand-sand-light);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  font-weight: 400;
+  line-height: 20.8px;
+}
+
+.media-highlight .media-highlight-content,
+.media-highlight .media-highlight-media {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.media-highlight .media-highlight-content {
+  margin: 15px 20px;
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 24px;
+}
+
+.media-highlight .media-highlight-text h2,
+.media-highlight .media-highlight-text h3 {
+  margin: 0 0 10px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.media-highlight .media-highlight-text p {
+  margin: 0;
+  font-weight: 400;
+}
+
+.media-highlight .media-highlight-text ul {
+  margin: 15px 0 8px 36px;
+  padding: 0 0 0 10px;
+  list-style: none;
+  line-height: 26px;
+}
+
+/* red dot bullets hang to the left of the item text */
+.media-highlight .media-highlight-text li {
+  margin: 0 0 13px;
+  text-indent: -17px;
+}
+
+.media-highlight .media-highlight-text li::before {
+  content: "\25CF";
+  padding-right: 5px;
+  color: var(--brand-red);
+  font-size: 19px;
+}
+
+.media-highlight .media-highlight-cta {
+  margin: 20px 0 13px;
+}
+
+.media-highlight .media-highlight-cta p {
+  margin: 0;
+}
+
+/* circled-arrow link CTA (same look as the hero-tabs CTA) */
+.media-highlight .media-highlight-cta a:any-link {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0 0 22px;
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-transform: uppercase;
+}
+
+.media-highlight .media-highlight-cta a:any-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 100%;
+  background-color: var(--brand-red);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10.5'/%3E%3Cpath d='M6.5 12h10M12.5 7.5 17 12l-4.5 4.5'/%3E%3C/svg%3E") center / 0.9em no-repeat;
+}
+
+.media-highlight .media-highlight-cta a:any-link:hover,
+.media-highlight .media-highlight-cta a:any-link:focus-visible {
+  color: var(--text-color);
+  text-decoration-thickness: 2px;
+}
+
+.media-highlight .media-highlight-media {
+  margin: 15px 0;
+  line-height: 0;
+}
+
+.media-highlight .media-highlight-media picture,
+.media-highlight .media-highlight-media img {
+  display: block;
+  width: 100%;
+}
+
+.media-highlight .media-highlight-media img {
+  height: auto;
+}
+
+@media (width >= 471px) {
+  .media-highlight {
+    padding: 20px 0;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .media-highlight .media-highlight-content {
+    font-size: 20px;
+    line-height: 30px;
+  }
+
+  .media-highlight .media-highlight-text h2,
+  .media-highlight .media-highlight-text h3 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .media-highlight .media-highlight-text ul {
+    margin-bottom: 10px;
+  }
+}
+
+/* desktop: two equal columns, each vertically centred */
+@media (width >= 1200px) {
+  .media-highlight {
+    flex-direction: row;
+    align-items: center;
+    padding: 35px 15px;
+  }
+
+  .media-highlight.image-left {
+    flex-direction: row-reverse;
+  }
+
+  .media-highlight .media-highlight-content,
+  .media-highlight .media-highlight-media {
+    flex: 1 1 50%;
+    margin: 0;
+    padding: 20px;
+  }
+
+  /* 20px column padding plus the 20px inset of the source text box */
+  .media-highlight .media-highlight-content {
+    padding: 40px;
+  }
+}

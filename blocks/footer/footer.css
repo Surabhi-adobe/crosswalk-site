@@ -1,20 +1,239 @@
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  /* source leaves 131px (135px from 480px up) between the last page disclosure and the footer;
+     collapses with the last section's spacing */
+  margin-top: 131px;
+  background-color: var(--brand-taupe);
+  color: var(--brand-gray);
+  font-family: var(--body-font-family);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+footer .footer .footer-inner {
+  box-sizing: border-box;
+  max-width: 1366px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+footer .footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 footer .footer p {
   margin: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
+footer .footer a:any-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+footer .footer a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+/* link columns band (mobile first: source scales rem sizes by 0.8 and stacks the bottom row) */
+footer .footer .footer-links .footer-inner {
+  padding: 20px 20px 30px;
+}
+
+footer .footer .footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-left: 30px;
+}
+
+footer .footer .footer-column {
+  flex: 1 1 auto;
+}
+
+footer .footer .footer-column-heading {
+  margin: 0 0 10px;
+  color: var(--brand-gray);
+  font-family: var(--body-font-family);
+  font-size: 12.8px;
+  font-weight: 600;
+  line-height: 16px;
+}
+
+footer .footer .footer-column-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.8px;
+  line-height: 16px;
+}
+
+footer .footer .footer-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 55px;
+  padding-top: 30px;
+
+  /* source hr: #3b052e under a 1px rgba(0, 0, 0, .1) border, rendered as #350429 */
+  border-top: 1px solid #350429;
+  text-align: center;
+}
+
+footer .footer .footer-legal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 10.4px;
+  line-height: 13.6px;
+}
+
+footer .footer .footer-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 0 25px;
+}
+
+footer .footer .footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+footer .footer .footer-social a:any-link {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid currentcolor;
+  color: var(--brand-gray);
+  text-decoration: none;
+}
+
+footer .footer .footer-social a:hover {
+  color: var(--brand-red);
+}
+
+footer .footer .footer-social .footer-icon,
+footer .footer .footer-social img {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* disclosures band */
+footer .footer .footer-text {
+  background-color: var(--brand-gray);
+  color: #fff;
+  font-family: var(--disclosure-font-family);
+  font-size: 10.4px;
+  font-weight: 300;
+  line-height: 13.6px;
+}
+
+footer .footer .footer-text .footer-inner {
+  display: flow-root;
+  padding: 30px 20px;
+}
+
+/* spacing between legal paragraphs (feature-based, so it also holds in the editor):
+   the badge and notice come first, the advertising paragraph (with links) follows the notice */
+footer .footer .footer-text p:not(.footer-badge, .footer-notice) {
+  margin-top: 20px;
+}
+
+footer .footer .footer-text p:not(.footer-badge, .footer-notice):has(a) {
+  margin-top: 15px;
+}
+
+footer .footer .footer-text a:any-link {
+  /* source is Roboto 500 over 300 body text */
+  font-weight: 500;
+}
+
+footer .footer .footer-badge {
+  float: right;
+  margin: 0 0 25px 25px;
+}
+
+footer .footer .footer-badge a:any-link,
+footer .footer .footer-badge a:hover {
+  display: inline-block;
+  text-decoration: none;
+}
+
+footer .footer .footer-badge img {
+  display: block;
+  width: 171px;
+  height: 88px;
+}
+
+footer .footer .footer-notice strong {
+  box-sizing: border-box;
+  display: inline-block;
+  padding: 8px 0;
+  border: 1px solid #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+@media (width >= 600px) {
+  footer {
+    margin-top: 135px;
+  }
+
+  footer .footer .footer-columns {
+    flex-wrap: nowrap;
+    width: 60%;
+    padding-left: 0;
+  }
+
+  footer .footer .footer-column {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+
+  footer .footer .footer-column-heading {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  footer .footer .footer-column-links {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  footer .footer .footer-bottom {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    text-align: start;
+  }
+
+  footer .footer .footer-legal {
+    flex-flow: row wrap;
+    gap: 10px;
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  footer .footer .footer-legal-links {
+    justify-content: flex-start;
+    padding: 0;
+  }
+
+  footer .footer .footer-text {
+    font-size: 13px;
+    line-height: 17px;
+  }
+
+  footer .footer .footer-notice strong {
+    padding: 8px 20px;
   }
 }

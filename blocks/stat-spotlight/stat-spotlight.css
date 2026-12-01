@@ -1,0 +1,176 @@
+/* Stat Spotlight: grey panel with copy and buttons beside a column of key figures */
+
+/* jackson.com lays the panel out in a 1480px column with 20px gutters */
+main > .section > .stat-spotlight-wrapper {
+  max-width: 1480px;
+  padding: 0 20px;
+}
+
+/* mobile: copy first, stats wrap below */
+.stat-spotlight {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 30px 25px;
+  background-color: var(--brand-border-light);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  font-weight: 400;
+  line-height: 20.8px;
+}
+
+.stat-spotlight .stat-spotlight-content {
+  display: flex;
+  flex: 1 1 250px;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  margin: 0 0 40px;
+}
+
+.stat-spotlight .stat-spotlight-text h2,
+.stat-spotlight .stat-spotlight-text h3 {
+  margin: 0 0 10px;
+  color: var(--brand-plum-dark);
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.stat-spotlight .stat-spotlight-text p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 20.8px;
+}
+
+.stat-spotlight .stat-spotlight-actions {
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+}
+
+.stat-spotlight .stat-spotlight-actions .button-wrapper {
+  margin: 0;
+}
+
+main .stat-spotlight .stat-spotlight-actions a.button:any-link {
+  display: inline-block;
+  width: 100%;
+  margin: 5px 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  white-space: normal;
+}
+
+main .stat-spotlight .stat-spotlight-actions a.button.secondary:any-link {
+  padding: 10px 25px;
+  background-color: var(--background-color);
+}
+
+main .stat-spotlight .stat-spotlight-actions a.button.secondary:hover,
+main .stat-spotlight .stat-spotlight-actions a.button.secondary:focus-visible {
+  background-color: var(--background-color);
+}
+
+/* key figures */
+.stat-spotlight .stat-spotlight-stats {
+  flex: 0 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-spotlight .stat-spotlight-stat {
+  display: block;
+}
+
+/* short white rule between figures */
+.stat-spotlight .stat-spotlight-stat + .stat-spotlight-stat::before {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 1px;
+  margin-bottom: 20px;
+  background-color: var(--background-color);
+}
+
+.stat-spotlight .stat-spotlight-value {
+  margin: 0 0 10px;
+  color: var(--brand-plum-dark);
+  font-family: var(--heading-font-family);
+  font-size: 19.2px;
+  font-weight: 700;
+  line-height: 27.2px;
+}
+
+.stat-spotlight .stat-spotlight-label {
+  margin: -10px -10px -10px 0;
+  padding-bottom: 20px;
+}
+
+.stat-spotlight .stat-spotlight-label p {
+  margin: 0;
+}
+
+.stat-spotlight sup {
+  position: relative;
+  font-size: 0.75em;
+  line-height: 0;
+  vertical-align: super;
+}
+
+@media (width >= 471px) {
+  .stat-spotlight {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .stat-spotlight .stat-spotlight-text h2,
+  .stat-spotlight .stat-spotlight-text h3 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .stat-spotlight .stat-spotlight-text p {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  main .stat-spotlight .stat-spotlight-actions a.button:any-link {
+    line-height: 26px;
+  }
+
+  .stat-spotlight .stat-spotlight-value {
+    font-size: 24px;
+    line-height: 34px;
+  }
+}
+
+@media (width >= 501px) {
+  .stat-spotlight {
+    padding: 30px 75px;
+  }
+
+  .stat-spotlight .stat-spotlight-content {
+    margin: 0 40px 40px 0;
+  }
+
+  .stat-spotlight .stat-spotlight-actions {
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 5px;
+  }
+
+  main .stat-spotlight .stat-spotlight-actions a.button:any-link {
+    width: auto;
+  }
+}
+
+@media (width >= 701px) {
+  .stat-spotlight {
+    padding: 30px 125px;
+  }
+}

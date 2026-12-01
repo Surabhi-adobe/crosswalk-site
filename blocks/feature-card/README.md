@@ -15,8 +15,12 @@ Model: `feature-card-item` (container block, one item per card)
 | Class | Label |
 | --- | --- |
 | `centered` | Centered |
+| `icon` | Icon: centered icon cards separated by thin vertical dividers, arrow link CTA |
+| `promo` | Promo: photo on top, dark plum body, filled button pinned to the bottom |
+
+Icon and Promo lay out 1 column below 900px, 2 + 1 (third centered) from 900px and 3 across from 1200px.
 
 ## Universal Editor fields
 
-- Block: **Style** (multiselect: Centered)
+- Block: **Style** (multiselect: Centered, Icon, Promo)
 - Feature Card Item: **Icon / Image**, **Image Alt Text**, **Title**, **Description** (richtext), **Link**, **Link Text**

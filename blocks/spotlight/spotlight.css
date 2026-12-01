@@ -1,0 +1,149 @@
+/* Spotlight: background image area with a white content box */
+
+/* the source area spans the viewport (up to 1480px) with 20px gutters at every width */
+main > .section > .spotlight-wrapper {
+  max-width: 1480px;
+  padding-inline: 20px;
+}
+
+.spotlight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  min-height: 536px;
+}
+
+.spotlight.right {
+  justify-content: flex-end;
+}
+
+.spotlight .spotlight-media {
+  position: absolute;
+  inset: 0;
+  line-height: 0;
+}
+
+.spotlight .spotlight-media picture,
+.spotlight .spotlight-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.spotlight .spotlight-media img {
+  object-fit: cover;
+  object-position: 100% 50%;
+}
+
+.spotlight .spotlight-content {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 20px;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 19px;
+  line-height: 26px;
+  text-align: left;
+}
+
+/* flex column keeps heading and paragraph margins from collapsing */
+.spotlight .spotlight-text {
+  display: flex;
+  flex-direction: column;
+
+  /* 30px + 15px from the source's trailing empty paragraph */
+  padding: 30px 30px 45px;
+}
+
+.spotlight .spotlight-text h2,
+.spotlight .spotlight-text h3 {
+  margin: 0 0 14px; /* 10px heading margin + 4px title wrapper on source */
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 40px;
+}
+
+.spotlight .spotlight-text p {
+  margin: 15px 0 0;
+  color: var(--text-color);
+  font-size: 20px;
+  line-height: 20.8px;
+}
+
+.spotlight .spotlight-cta {
+  padding: 0 30px 30px;
+}
+
+.spotlight .spotlight-cta p,
+.spotlight .spotlight-cta p.button-wrapper {
+  margin: 5px 0;
+}
+
+main .spotlight a.button:any-link {
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 0;
+  padding: 8px 25px;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-transform: uppercase;
+}
+
+main .spotlight a.button:any-link:hover,
+main .spotlight a.button:any-link:focus-visible {
+  border-color: var(--brand-gray);
+  background-color: var(--brand-plum);
+  color: #fff;
+}
+
+/* no image: plain white box without the image area */
+.spotlight.no-image {
+  min-height: 0;
+}
+
+.spotlight.no-image .spotlight-content {
+  margin: 0;
+}
+
+@media (width >= 600px) {
+  .spotlight .spotlight-content {
+    margin: 20px 65px;
+  }
+
+  .spotlight .spotlight-text h2,
+  .spotlight .spotlight-text h3 {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .spotlight .spotlight-text p {
+    line-height: 26px;
+  }
+
+  main .spotlight a.button:any-link {
+    width: auto;
+    line-height: 26px;
+  }
+}
+
+@media (width >= 900px) {
+  .spotlight .spotlight-media img {
+    object-position: 50% 50%;
+  }
+}
+
+@media (width >= 1025px) {
+  .spotlight .spotlight-content {
+    flex: 0 0 41%;
+  }
+}

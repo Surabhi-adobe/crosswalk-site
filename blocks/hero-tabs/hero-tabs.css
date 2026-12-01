@@ -1,0 +1,279 @@
+/* Hero Tabs: shared background image, one content panel per tab, tab bar below */
+
+/* full-bleed: the hero spans the viewport, its content is constrained inside */
+main > .section > .hero-tabs-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+.hero-tabs {
+  position: relative;
+  background-color: var(--background-color);
+}
+
+.hero-tabs .hero-tabs-stage {
+  position: relative;
+}
+
+/* image: mobile shows a zoomed crop on top of the stacked panel */
+.hero-tabs .hero-tabs-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+  line-height: 0;
+}
+
+.hero-tabs .hero-tabs-media picture {
+  display: block;
+  height: 100%;
+}
+
+.hero-tabs .hero-tabs-media img {
+  position: absolute;
+  top: 0;
+  left: -96%;
+  width: 222%;
+  max-width: none;
+  height: auto;
+}
+
+/* panels */
+.hero-tabs .hero-tabs-panels {
+  margin-top: 20px;
+  padding: 0 20px;
+}
+
+.hero-tabs.no-image .hero-tabs-panels {
+  margin-top: 0;
+}
+
+.hero-tabs .hero-tabs-panel {
+  box-sizing: border-box;
+  margin: 0 15px 10px;
+  padding: 20px 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.hero-tabs .hero-tabs-panel[hidden] {
+  display: none;
+}
+
+.hero-tabs .hero-tabs-panel:focus-visible {
+  outline: 2px solid var(--brand-red);
+  outline-offset: -2px;
+}
+
+.hero-tabs .hero-tabs-title {
+  margin: 0 0 10px;
+  color: var(--brand-red);
+  font-family: var(--heading-font-family);
+  font-size: 28.8px;
+  font-weight: 700;
+  line-height: 36.8px;
+}
+
+/* red rule under the heading */
+.hero-tabs .hero-tabs-title::after {
+  content: "";
+  display: block;
+  height: 10px;
+  border-bottom: 4px solid var(--brand-red);
+}
+
+.hero-tabs .hero-tabs-description p,
+.hero-tabs .hero-tabs-cta p {
+  margin: 0;
+}
+
+/* gap between description paragraphs (also spaces the editor's paragraph wrappers) */
+.hero-tabs .hero-tabs-description {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hero-tabs .hero-tabs-cta {
+  margin-top: 20px;
+}
+
+/* circled-arrow link CTA */
+.hero-tabs .hero-tabs-cta a:any-link {
+  position: relative;
+  display: inline-block;
+  padding: 3px 0 0 22px;
+  color: var(--text-color);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 0.0526em;
+  text-transform: uppercase;
+}
+
+.hero-tabs .hero-tabs-cta a:any-link::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1em;
+  height: 100%;
+  background-color: var(--brand-red);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10.5'/%3E%3Cpath d='M6.5 12h10M12.5 7.5 17 12l-4.5 4.5'/%3E%3C/svg%3E") center / 0.9em no-repeat;
+}
+
+.hero-tabs .hero-tabs-cta a:any-link:hover,
+.hero-tabs .hero-tabs-cta a:any-link:focus-visible {
+  color: var(--text-color);
+  text-decoration-thickness: 2px;
+}
+
+/* tab bar: scrolls sideways on narrow screens */
+.hero-tabs .hero-tabs-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 4px;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.hero-tabs .hero-tabs-list[hidden] {
+  display: none;
+}
+
+.hero-tabs .hero-tabs-tab {
+  flex: 1 1 0;
+  min-width: 145px;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-family: var(--body-font-family);
+  font-size: 15.2px;
+  font-weight: 600;
+  line-height: 20.8px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hero-tabs .hero-tabs-tab[aria-selected="true"] {
+  border-top: 3px solid var(--brand-red);
+  border-bottom: 3px solid var(--brand-red);
+  background-color: var(--background-color);
+  color: var(--brand-gray);
+}
+
+.hero-tabs .hero-tabs-tab:focus-visible {
+  outline: 2px solid var(--brand-plum-dark);
+  outline-offset: -4px;
+}
+
+.hero-tabs .hero-tabs-panel sup,
+.hero-tabs .hero-tabs-tab sup {
+  position: relative;
+  top: -0.5em;
+  font-size: 75%;
+  line-height: 0;
+  vertical-align: baseline;
+}
+
+@media (width >= 471px) {
+  .hero-tabs .hero-tabs-panel,
+  .hero-tabs .hero-tabs-tab {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .hero-tabs .hero-tabs-title {
+    font-size: 36px;
+    line-height: 46px;
+  }
+}
+
+/* tablet and up: panel overlaid on the image, centred over the whole hero */
+@media (width >= 600px) {
+  .hero-tabs .hero-tabs-media {
+    aspect-ratio: auto;
+    height: 380px;
+  }
+
+  .hero-tabs .hero-tabs-media img {
+    left: 50%;
+    width: 113%;
+    transform: translateX(-50%);
+  }
+
+  .hero-tabs .hero-tabs-panels {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    max-width: 1480px;
+    margin: 0 auto;
+  }
+
+  .hero-tabs .hero-tabs-stage {
+    position: static;
+  }
+
+  .hero-tabs.no-image .hero-tabs-panels {
+    position: static;
+  }
+
+  .hero-tabs .hero-tabs-panel {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 15px 50px;
+    padding: 30px;
+    border: 1px solid var(--brand-border-light);
+  }
+
+  .hero-tabs .hero-tabs-list {
+    overflow-x: visible;
+  }
+
+  .hero-tabs .hero-tabs-tab {
+    min-width: 0;
+    padding: 10px 5px;
+  }
+
+  .hero-tabs .hero-tabs-tab[aria-selected="true"] {
+    border-top: 1px solid transparent;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-tabs .hero-tabs-media img {
+    left: 55%;
+  }
+
+  .hero-tabs .hero-tabs-panels {
+    justify-content: flex-start;
+  }
+
+  .hero-tabs .hero-tabs-panel {
+    margin: 0;
+  }
+
+  .hero-tabs .hero-tabs-title {
+    font-size: var(--heading-font-size-xxl);
+    line-height: 56px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-tabs .hero-tabs-media {
+    height: max(338px, 26.39vw);
+  }
+
+  .hero-tabs .hero-tabs-panel {
+    max-width: 762px;
+  }
+}

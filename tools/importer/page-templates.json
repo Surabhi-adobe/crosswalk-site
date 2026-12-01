@@ -1,0 +1,165 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.jackson.com/"
+      ],
+      "representativeUrl": "https://www.jackson.com/",
+      "description": "Jackson.com homepage: tabbed hero, spotlight, media highlight, icon cards, stat spotlight, promo cards and legal disclosures",
+      "urlPattern": "/",
+      "blocks": [
+        {
+          "name": "hero-tabs",
+          "instances": [
+            ".hero-space.v3",
+            ".hero-space"
+          ]
+        },
+        {
+          "name": "spotlight",
+          "instances": [
+            ".spotlight"
+          ]
+        },
+        {
+          "name": "media-highlight",
+          "instances": [
+            ".comparison-highlight-layout"
+          ]
+        },
+        {
+          "name": "feature-card",
+          "instances": [
+            ".cta-icon-card-wrapper",
+            ".promo-card-wrapper"
+          ]
+        },
+        {
+          "name": "stat-spotlight",
+          "instances": [
+            ".stat-spotlight"
+          ]
+        }
+      ],
+      "sections": [
+        {
+          "id": "section-1",
+          "name": "Hero tabs",
+          "selector": [
+            ".content-wrapper > .hero-space.v3",
+            ".hero-space"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-tabs"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-2",
+          "name": "Spotlight",
+          "selector": [
+            ".content-wrapper > .background-container:has(.spotlight)"
+          ],
+          "style": null,
+          "blocks": [
+            "spotlight"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-3",
+          "name": "Annuity media highlight",
+          "selector": [
+            ".content-wrapper > .background-container:has(.comparison-highlight-layout)"
+          ],
+          "style": null,
+          "blocks": [
+            "media-highlight"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-4",
+          "name": "Disclosure (annuities)",
+          "selector": [
+            ".content-wrapper > .background-container + .disclosure"
+          ],
+          "style": "disclosure",
+          "blocks": [],
+          "defaultContent": [
+            ".disclosure .content-area > p"
+          ]
+        },
+        {
+          "id": "section-5",
+          "name": "Retirement planning resources",
+          "selector": [
+            ".content-wrapper > .layout-container:has(.cta-icon-card)"
+          ],
+          "style": null,
+          "blocks": [
+            "feature-card"
+          ],
+          "defaultContent": [
+            ".layout-container > .content-area > h3"
+          ]
+        },
+        {
+          "id": "section-6",
+          "name": "The Jackson difference",
+          "selector": [
+            ".content-wrapper > .background-container:has(.stat-spotlight)"
+          ],
+          "style": null,
+          "blocks": [
+            "stat-spotlight"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "section-7",
+          "name": "Additional resources",
+          "selector": [
+            ".content-wrapper > .layout-container:has(.promo-card)"
+          ],
+          "style": null,
+          "blocks": [
+            "feature-card"
+          ],
+          "defaultContent": [
+            ".layout-container > .content-area > h3"
+          ]
+        },
+        {
+          "id": "section-8",
+          "name": "Disclosure (footnotes)",
+          "selector": [
+            ".content-wrapper > .layout-container + .disclosure"
+          ],
+          "style": "disclosure",
+          "blocks": [],
+          "defaultContent": [
+            ".disclosure .content-area > p"
+          ]
+        },
+        {
+          "id": "section-9",
+          "name": "Disclosure (legal)",
+          "selector": [
+            ".content-wrapper > .disclosure + .disclosure"
+          ],
+          "style": "disclosure",
+          "blocks": [],
+          "defaultContent": [
+            ".disclosure .content-area > p"
+          ]
+        }
+      ]
+    }
+  ]
+}

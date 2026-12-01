@@ -10,6 +10,8 @@
   --brand-gray-meta: #6b6b6b;
   --brand-border: #cccbcb;
   --brand-border-light: #dadada;
+  --brand-sand-light: #f8f5f4;
+  --disclosure-color: #666;
 
   /* colors */
   --background-color: #fff;
@@ -23,6 +25,7 @@
   /* fonts: Apercu and Superior Title are licensed; free look-alikes load as fallbacks */
   --body-font-family: apercu, "DM Sans", dm-sans-fallback, verdana, sans-serif;
   --heading-font-family: "Superior Title", "Source Serif 4", source-serif-fallback, georgia, serif;
+  --disclosure-font-family: roboto, arial, sans-serif;
 
   /* body sizes */
   --body-font-size-m: 17px;
@@ -38,16 +41,26 @@
   --heading-font-size-s: 18px;
   --heading-font-size-xs: 16px;
 
-  /* spacing */
-  --section-spacing: 40px;
+  /* spacing: gap between page sections (jackson.com steps 32/52/72/92px) */
+  --section-spacing: 32px;
   --content-max-width: 1260px;
 
-  /* nav height */
-  --nav-height: 76px;
+  /* nav height: fixed header (utility bar + logo row + Menu/search/sign-in row) */
+  --nav-height: 164px;
+}
+
+@media (width >= 600px) {
+  :root {
+    --section-spacing: 52px;
+    --nav-height: 112px;
+  }
 }
 
 @media (width >= 900px) {
   :root {
+    --section-spacing: 72px;
+    --nav-height: 161px;
+
     /* body sizes */
     --body-font-size-m: 19px;
     --body-font-size-s: 16px;
@@ -61,5 +74,11 @@
     --heading-font-size-m: 24px;
     --heading-font-size-s: 20px;
     --heading-font-size-xs: 16px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root {
+    --section-spacing: 92px;
   }
 }

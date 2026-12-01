@@ -20,7 +20,11 @@
       "article-card",
       "product-line-card",
       "accordion",
-      "tabs"
+      "tabs",
+      "hero-tabs",
+      "spotlight",
+      "media-highlight",
+      "stat-spotlight"
     ]
   },
   {
@@ -63,9 +67,21 @@
     ]
   },
   {
+    "id": "hero-tabs",
+    "components": [
+      "hero-tabs-item"
+    ]
+  },
+  {
     "id": "product-line-card",
     "components": [
       "product-line-card-item"
+    ]
+  },
+  {
+    "id": "stat-spotlight",
+    "components": [
+      "stat-spotlight-item"
     ]
   },
   {
