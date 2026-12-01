@@ -33,6 +33,10 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Disclosure",
+              "value": "disclosure"
             }
           ]
         }
@@ -55,7 +59,11 @@
         "article-card",
         "product-line-card",
         "accordion",
-        "tabs"
+        "tabs",
+        "hero-tabs",
+        "spotlight",
+        "media-highlight",
+        "stat-spotlight"
       ]
     }
   ]

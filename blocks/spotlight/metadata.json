@@ -1,0 +1,16 @@
+{
+  "variantName": "spotlight",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Full-width photo background (e.g. hexagon pattern, 536px tall, 20px gutters) with a vertically centred white text box (30px padding, 41% wide above 1024px, else full width with 65px/20px insets) aligned left, 92px space above on desktop. Plum #5c2642 serif h2 40px/50px (32px/40px mobile), 20px paragraph, red filled uppercase button (16px/600, 8px 25px padding, square corners, full width on mobile). The box overlays the image at all widths.",
+  "contentPattern": "Simple block with fields image + imageAlt | text (richtext: h2 + paragraph) | link + linkText, plus a Content Position select (Left default, Right = \"right\"). The link renders as a primary button; links to other sites open in a new tab.",
+  "options": [
+    {
+      "class": "right",
+      "label": "Right"
+    }
+  ],
+  "usage": "Mid-page promotional spotlight that sends visitors to a destination (e.g. the financial-professional site) over a decorative background image.",
+  "reuseGuidance": "Use for a single message with one button over a background image. For the page-top hero use hero or hero-tabs; for a side-by-side image and text use media-highlight.",
+  "memberVariantIds": []
+}

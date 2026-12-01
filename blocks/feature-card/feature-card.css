@@ -1,5 +1,5 @@
 /* Feature Card: styled after jackson.com "CTA icon cards" */
-.feature-card > ul {
+:is(.feature-card, .feature-card .prosemirror-editor) > ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -44,17 +44,17 @@
   line-height: 1.417; /* 34px at 24px */
 }
 
+/* the gap spaces description paragraphs (and the editor's paragraph wrappers) */
 .feature-card .feature-card-description {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
   margin-top: 15px;
 }
 
 .feature-card .feature-card-description p,
 .feature-card .feature-card-cta p {
   margin: 0;
-}
-
-.feature-card .feature-card-description p + p {
-  margin-top: 15px;
 }
 
 .feature-card .feature-card-cta {
@@ -114,14 +114,243 @@
 }
 
 @media (width >= 600px) {
-  .feature-card > ul {
+  :is(.feature-card, .feature-card .prosemirror-editor) > ul {
     grid-template-columns: repeat(2, 1fr);
     gap: 40px;
   }
 }
 
 @media (width >= 900px) {
-  .feature-card > ul {
+  :is(.feature-card, .feature-card .prosemirror-editor) > ul {
     grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* section heading above icon / promo cards */
+main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrapper h3 {
+  margin: 0 0 10px;
+  color: var(--heading-color);
+  font-size: 27.2px;
+  font-weight: 700;
+  line-height: 35.2px;
+  text-align: center;
+}
+
+/* option: icon (centered icon cards with thin vertical dividers) */
+
+/* the global .icon rule (24px inline icon) must not size the block */
+.feature-card.icon {
+  display: block;
+  width: auto;
+  height: auto;
+}
+
+/* icon and promo: cards sit 35px below the heading, 40px apart */
+:is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
+:is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+  gap: 40px;
+  padding: 35px 0 20px;
+}
+
+.feature-card.icon .feature-card-item,
+.feature-card.promo .feature-card-item {
+  position: relative;
+  align-items: center;
+  gap: 0;
+  text-align: center;
+}
+
+.feature-card.icon .feature-card-body,
+.feature-card.promo .feature-card-body {
+  align-items: center;
+  align-self: stretch;
+}
+
+.feature-card.icon .feature-card-image p,
+.feature-card.promo .feature-card-image p {
+  margin: 0;
+}
+
+.feature-card.icon .feature-card-item {
+  font-size: 15.2px;
+  line-height: 20.8px;
+}
+
+.feature-card.icon .feature-card-title {
+  color: var(--heading-color);
+  font-size: 19.2px;
+  font-weight: 400;
+  line-height: 27.2px;
+}
+
+/* icon: circled-arrow link CTA (same look as the hero-tabs / media-highlight CTAs) */
+.feature-card.icon .feature-card-cta a:any-link,
+.feature-card.icon .feature-card-cta a.button:any-link {
+  padding: 3px 0 0 22px;
+}
+
+.feature-card.icon .feature-card-cta a:any-link::before {
+  top: 0;
+  width: 1em;
+  height: 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10.5'/%3E%3Cpath d='M6.5 12h10M12.5 7.5 17 12l-4.5 4.5'/%3E%3C/svg%3E") center / 0.9em no-repeat;
+}
+
+/* option: promo (photo on top, dark plum body, filled button at the bottom) */
+.feature-card.promo .feature-card-item {
+  padding: 0;
+}
+
+.feature-card.promo .feature-card-image {
+  align-self: stretch;
+}
+
+.feature-card.promo .feature-card-image picture,
+.feature-card.promo .feature-card-image img {
+  display: block;
+  width: 100%;
+}
+
+.feature-card.promo .feature-card-image img {
+  height: auto;
+  object-fit: cover;
+}
+
+.feature-card.promo .feature-card-body {
+  position: relative;
+  padding: 30px 30px 100px;
+  background-color: var(--brand-plum-dark);
+  color: #fff;
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+  line-height: 20.8px;
+}
+
+.feature-card.promo .feature-card-title {
+  padding: 5px;
+  color: var(--brand-taupe);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 36px;
+}
+
+.feature-card.promo .feature-card-description {
+  margin-top: 0;
+  padding: 5px;
+}
+
+.feature-card.promo .feature-card-cta {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  left: 0;
+  padding: 0 20px;
+}
+
+.feature-card.promo .feature-card-cta a:any-link,
+.feature-card.promo .feature-card-cta a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 5px 0;
+  padding: 8px 25px;
+  border: 2px solid transparent;
+  background-color: var(--brand-red);
+  color: #fff;
+  font-size: var(--body-font-size-s);
+  line-height: inherit;
+  text-align: center;
+  text-decoration: none;
+}
+
+.feature-card.promo .feature-card-cta a:any-link::before {
+  content: none;
+}
+
+.feature-card.promo .feature-card-cta a:any-link:hover,
+.feature-card.promo .feature-card-cta a:any-link:focus-visible {
+  border-color: var(--brand-gray);
+  background-color: var(--brand-plum);
+  color: #fff;
+  text-decoration: underline;
+}
+
+@media (width >= 471px) {
+  main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrapper h3 {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .feature-card.icon .feature-card-item {
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .feature-card.icon .feature-card-title {
+    font-size: 24px;
+    line-height: 34px;
+  }
+
+  .feature-card.promo .feature-card-body {
+    line-height: 26px;
+  }
+}
+
+/* icon and promo: 1 column below 900px, 2 + 1 (third centred) to 1199px, 3 across from 1200px */
+@media (width >= 600px) {
+  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
+  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+    grid-template-columns: 1fr;
+
+    /* 28px + 24px section padding = the source's 52px card inset */
+    padding-right: 28px;
+    padding-left: 28px;
+  }
+}
+
+@media (width >= 900px) {
+  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
+  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+    grid-template-columns: repeat(4, 1fr);
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .feature-card.icon .feature-card-item,
+  .feature-card.promo .feature-card-item {
+    grid-column: span 2;
+  }
+
+  .feature-card.icon .feature-card-item:last-child:nth-child(odd),
+  .feature-card.promo .feature-card-item:last-child:nth-child(odd) {
+    grid-column: 2 / span 2;
+  }
+}
+
+@media (width >= 1200px) {
+  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
+  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+    grid-template-columns: repeat(3, minmax(0, 356px));
+    justify-content: center;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .feature-card.icon .feature-card-item,
+  .feature-card.promo .feature-card-item,
+  .feature-card.icon .feature-card-item:last-child:nth-child(odd),
+  .feature-card.promo .feature-card-item:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
+  /* thin divider 12px left of every card that is not first in its row */
+  .feature-card.icon .feature-card-item:not(:nth-child(3n + 1))::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -12px;
+    width: 1px;
+    background-color: #ccc;
   }
 }

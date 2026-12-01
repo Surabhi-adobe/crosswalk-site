@@ -1,0 +1,15 @@
+{
+  "sites": {
+    "crosswalk-site": {
+      "previewOrg": "surabhi-adobe",
+      "previewSite": "crosswalk-site",
+      "contentHostUrl": "author-p229119-e2404813.adobeaemcloud.com",
+      "aemSitePath": "/content/crosswalk-site",
+      "aemAssetsFolderPath": "/content/dam/crosswalk-site",
+      "aemSiteName": "crosswalk-site",
+      "aemSiteTitle": "crosswalk-site",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json"
+    }
+  },
+  "type": "xwalk"
+}

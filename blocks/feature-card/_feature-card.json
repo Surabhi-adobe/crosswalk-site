@@ -45,6 +45,14 @@
             {
               "name": "Centered",
               "value": "centered"
+            },
+            {
+              "name": "Icon",
+              "value": "icon"
+            },
+            {
+              "name": "Promo",
+              "value": "promo"
             }
           ]
         }
