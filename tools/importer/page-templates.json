@@ -13,26 +13,26 @@
       "urlPattern": "/",
       "blocks": [
         {
-          "name": "hero-tabs",
+          "name": "tabs-content",
           "instances": [
             ".hero-space.v3",
             ".hero-space"
           ]
         },
         {
-          "name": "spotlight",
+          "name": "hero-banner",
           "instances": [
             ".spotlight"
           ]
         },
         {
-          "name": "media-highlight",
+          "name": "column-icon",
           "instances": [
             ".comparison-highlight-layout"
           ]
         },
         {
-          "name": "feature-card",
+          "name": "cards-product",
           "instances": [
             ".cta-icon-card-wrapper",
             ".promo-card-wrapper"
@@ -55,7 +55,7 @@
           ],
           "style": null,
           "blocks": [
-            "hero-tabs"
+            "tabs-content"
           ],
           "defaultContent": []
         },
@@ -67,7 +67,7 @@
           ],
           "style": null,
           "blocks": [
-            "spotlight"
+            "hero-banner"
           ],
           "defaultContent": []
         },
@@ -79,7 +79,7 @@
           ],
           "style": null,
           "blocks": [
-            "media-highlight"
+            "column-icon"
           ],
           "defaultContent": []
         },
@@ -103,7 +103,7 @@
           ],
           "style": null,
           "blocks": [
-            "feature-card"
+            "cards-product"
           ],
           "defaultContent": [
             ".layout-container > .content-area > h3"
@@ -129,7 +129,7 @@
           ],
           "style": null,
           "blocks": [
-            "feature-card"
+            "cards-product"
           ],
           "defaultContent": [
             ".layout-container > .content-area > h3"

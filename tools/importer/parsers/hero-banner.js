@@ -2,8 +2,8 @@
 /* global WebImporter */
 
 /**
- * Parser for spotlight. Source: https://www.jackson.com/ (.spotlight)
- * Model: simple block `spotlight` (image, imageAlt, text, link, linkText, classes).
+ * Parser for hero-banner. Source: https://www.jackson.com/ (.hero-banner)
+ * Model: simple block `hero-banner` (image, imageAlt, text, link, linkText, classes).
  * Rows (1 cell each): image | text | link. No class (Left default).
  *
  * The background image lives OUTSIDE .spotlight: it is the <img> that is a
@@ -101,6 +101,6 @@ export default function parse(element, { document }) {
   }
   cells.push([linkFrag]);
 
-  const block = WebImporter.Blocks.createBlock(document, { name: 'spotlight', cells });
+  const block = WebImporter.Blocks.createBlock(document, { name: 'hero-banner', cells });
   element.replaceWith(block);
 }

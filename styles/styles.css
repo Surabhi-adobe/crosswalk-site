@@ -276,11 +276,11 @@ main > .section:first-of-type {
 }
 
 /* two full-width panels in a row sit closer together (half the section gap) */
-main > .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container):has(+ .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container)) {
+main > .section:is(.hero-banner-container, .column-icon-container, .stat-spotlight-container):has(+ .section:is(.hero-banner-container, .column-icon-container, .stat-spotlight-container)) {
   margin-bottom: 0;
 }
 
-main > .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container) + .section:is(.spotlight-container, .media-highlight-container, .stat-spotlight-container) {
+main > .section:is(.hero-banner-container, .column-icon-container, .stat-spotlight-container) + .section:is(.hero-banner-container, .column-icon-container, .stat-spotlight-container) {
   margin-top: calc(var(--section-spacing) / 2);
 }
 

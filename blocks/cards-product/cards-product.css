@@ -1,5 +1,5 @@
-/* Feature Card: styled after jackson.com "CTA icon cards" */
-:is(.feature-card, .feature-card .prosemirror-editor) > ul {
+/* Cards Product: styled after jackson.com "CTA icon cards" */
+:is(.cards-product, .cards-product .prosemirror-editor) > ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -8,7 +8,7 @@
   gap: 32px;
 }
 
-.feature-card .feature-card-item {
+.cards-product .cards-product-item {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -18,24 +18,24 @@
   line-height: var(--body-line-height);
 }
 
-.feature-card .feature-card-image {
+.cards-product .cards-product-image {
   line-height: 0;
 }
 
-.feature-card .feature-card-image img {
+.cards-product .cards-product-image img {
   width: 56px;
   height: 56px;
   object-fit: contain;
 }
 
-.feature-card .feature-card-body {
+.cards-product .cards-product-body {
   display: flex;
   flex-direction: column;
   flex: 1;
   padding: 10px;
 }
 
-.feature-card .feature-card-title {
+.cards-product .cards-product-title {
   margin: 0;
   color: var(--heading-color);
   font-family: var(--heading-font-family);
@@ -45,26 +45,26 @@
 }
 
 /* the gap spaces description paragraphs (and the editor's paragraph wrappers) */
-.feature-card .feature-card-description {
+.cards-product .cards-product-description {
   display: flex;
   flex-direction: column;
   gap: 15px;
   margin-top: 15px;
 }
 
-.feature-card .feature-card-description p,
-.feature-card .feature-card-cta p {
+.cards-product .cards-product-description p,
+.cards-product .cards-product-cta p {
   margin: 0;
 }
 
-.feature-card .feature-card-cta {
+.cards-product .cards-product-cta {
   margin-top: auto;
   padding-top: 15px;
 }
 
 /* arrow link CTA (overrides the generic button look) */
-.feature-card .feature-card-cta a:any-link,
-.feature-card .feature-card-cta a.button:any-link {
+.cards-product .cards-product-cta a:any-link,
+.cards-product .cards-product-cta a.button:any-link {
   position: relative;
   display: inline-block;
   max-width: 100%;
@@ -84,7 +84,7 @@
   white-space: normal;
 }
 
-.feature-card .feature-card-cta a:any-link::before {
+.cards-product .cards-product-cta a:any-link::before {
   content: "";
   position: absolute;
   top: 7px;
@@ -95,39 +95,39 @@
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.3 4.3a1 1 0 0 1 1.4 0l7 7a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4-1.4l5.3-5.3H3a1 1 0 1 1 0-2h15.6l-5.3-5.3a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.feature-card .feature-card-cta a:any-link:hover,
-.feature-card .feature-card-cta a:any-link:focus-visible {
+.cards-product .cards-product-cta a:any-link:hover,
+.cards-product .cards-product-cta a:any-link:focus-visible {
   background: none;
   color: var(--text-color);
   text-decoration-thickness: 2px;
 }
 
 /* option: centered (matches the jackson.com default layout) */
-.feature-card.centered .feature-card-item {
+.cards-product.centered .cards-product-item {
   align-items: center;
   text-align: center;
 }
 
-.feature-card.centered .feature-card-body {
+.cards-product.centered .cards-product-body {
   align-items: center;
   align-self: stretch;
 }
 
 @media (width >= 600px) {
-  :is(.feature-card, .feature-card .prosemirror-editor) > ul {
+  :is(.cards-product, .cards-product .prosemirror-editor) > ul {
     grid-template-columns: repeat(2, 1fr);
     gap: 40px;
   }
 }
 
 @media (width >= 900px) {
-  :is(.feature-card, .feature-card .prosemirror-editor) > ul {
+  :is(.cards-product, .cards-product .prosemirror-editor) > ul {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
 /* section heading above icon / promo cards */
-main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrapper h3 {
+main .section:has(.cards-product.icon, .cards-product.promo) .default-content-wrapper h3 {
   margin: 0 0 10px;
   color: var(--heading-color);
   font-size: 27.2px;
@@ -139,57 +139,57 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
 /* option: icon (centered icon cards with thin vertical dividers) */
 
 /* the global .icon rule (24px inline icon) must not size the block */
-.feature-card.icon {
+.cards-product.icon {
   display: block;
   width: auto;
   height: auto;
 }
 
 /* icon and promo: cards sit 35px below the heading, 40px apart */
-:is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
-:is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+:is(.cards-product.icon, .cards-product.icon .prosemirror-editor) > ul,
+:is(.cards-product.promo, .cards-product.promo .prosemirror-editor) > ul {
   gap: 40px;
   padding: 35px 0 20px;
 }
 
-.feature-card.icon .feature-card-item,
-.feature-card.promo .feature-card-item {
+.cards-product.icon .cards-product-item,
+.cards-product.promo .cards-product-item {
   position: relative;
   align-items: center;
   gap: 0;
   text-align: center;
 }
 
-.feature-card.icon .feature-card-body,
-.feature-card.promo .feature-card-body {
+.cards-product.icon .cards-product-body,
+.cards-product.promo .cards-product-body {
   align-items: center;
   align-self: stretch;
 }
 
-.feature-card.icon .feature-card-image p,
-.feature-card.promo .feature-card-image p {
+.cards-product.icon .cards-product-image p,
+.cards-product.promo .cards-product-image p {
   margin: 0;
 }
 
-.feature-card.icon .feature-card-item {
+.cards-product.icon .cards-product-item {
   font-size: 15.2px;
   line-height: 20.8px;
 }
 
-.feature-card.icon .feature-card-title {
+.cards-product.icon .cards-product-title {
   color: var(--heading-color);
   font-size: 19.2px;
   font-weight: 400;
   line-height: 27.2px;
 }
 
-/* icon: circled-arrow link CTA (same look as the hero-tabs / media-highlight CTAs) */
-.feature-card.icon .feature-card-cta a:any-link,
-.feature-card.icon .feature-card-cta a.button:any-link {
+/* icon: circled-arrow link CTA (same look as the tabs-content / column-icon CTAs) */
+.cards-product.icon .cards-product-cta a:any-link,
+.cards-product.icon .cards-product-cta a.button:any-link {
   padding: 3px 0 0 22px;
 }
 
-.feature-card.icon .feature-card-cta a:any-link::before {
+.cards-product.icon .cards-product-cta a:any-link::before {
   top: 0;
   width: 1em;
   height: 100%;
@@ -197,26 +197,26 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
 }
 
 /* option: promo (photo on top, dark plum body, filled button at the bottom) */
-.feature-card.promo .feature-card-item {
+.cards-product.promo .cards-product-item {
   padding: 0;
 }
 
-.feature-card.promo .feature-card-image {
+.cards-product.promo .cards-product-image {
   align-self: stretch;
 }
 
-.feature-card.promo .feature-card-image picture,
-.feature-card.promo .feature-card-image img {
+.cards-product.promo .cards-product-image picture,
+.cards-product.promo .cards-product-image img {
   display: block;
   width: 100%;
 }
 
-.feature-card.promo .feature-card-image img {
+.cards-product.promo .cards-product-image img {
   height: auto;
   object-fit: cover;
 }
 
-.feature-card.promo .feature-card-body {
+.cards-product.promo .cards-product-body {
   position: relative;
   padding: 30px 30px 100px;
   background-color: var(--brand-plum-dark);
@@ -226,7 +226,7 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
   line-height: 20.8px;
 }
 
-.feature-card.promo .feature-card-title {
+.cards-product.promo .cards-product-title {
   padding: 5px;
   color: var(--brand-taupe);
   font-size: 24px;
@@ -234,12 +234,12 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
   line-height: 36px;
 }
 
-.feature-card.promo .feature-card-description {
+.cards-product.promo .cards-product-description {
   margin-top: 0;
   padding: 5px;
 }
 
-.feature-card.promo .feature-card-cta {
+.cards-product.promo .cards-product-cta {
   position: absolute;
   right: 0;
   bottom: 20px;
@@ -247,8 +247,8 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
   padding: 0 20px;
 }
 
-.feature-card.promo .feature-card-cta a:any-link,
-.feature-card.promo .feature-card-cta a.button:any-link {
+.cards-product.promo .cards-product-cta a:any-link,
+.cards-product.promo .cards-product-cta a.button:any-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -263,12 +263,12 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
   text-decoration: none;
 }
 
-.feature-card.promo .feature-card-cta a:any-link::before {
+.cards-product.promo .cards-product-cta a:any-link::before {
   content: none;
 }
 
-.feature-card.promo .feature-card-cta a:any-link:hover,
-.feature-card.promo .feature-card-cta a:any-link:focus-visible {
+.cards-product.promo .cards-product-cta a:any-link:hover,
+.cards-product.promo .cards-product-cta a:any-link:focus-visible {
   border-color: var(--brand-gray);
   background-color: var(--brand-plum);
   color: #fff;
@@ -276,30 +276,30 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
 }
 
 @media (width >= 471px) {
-  main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrapper h3 {
+  main .section:has(.cards-product.icon, .cards-product.promo) .default-content-wrapper h3 {
     font-size: 34px;
     line-height: 44px;
   }
 
-  .feature-card.icon .feature-card-item {
+  .cards-product.icon .cards-product-item {
     font-size: 19px;
     line-height: 26px;
   }
 
-  .feature-card.icon .feature-card-title {
+  .cards-product.icon .cards-product-title {
     font-size: 24px;
     line-height: 34px;
   }
 
-  .feature-card.promo .feature-card-body {
+  .cards-product.promo .cards-product-body {
     line-height: 26px;
   }
 }
 
 /* icon and promo: 1 column below 900px, 2 + 1 (third centred) to 1199px, 3 across from 1200px */
 @media (width >= 600px) {
-  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
-  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+  :is(.cards-product.icon, .cards-product.icon .prosemirror-editor) > ul,
+  :is(.cards-product.promo, .cards-product.promo .prosemirror-editor) > ul {
     grid-template-columns: 1fr;
 
     /* 28px + 24px section padding = the source's 52px card inset */
@@ -309,42 +309,42 @@ main .section:has(.feature-card.icon, .feature-card.promo) .default-content-wrap
 }
 
 @media (width >= 900px) {
-  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
-  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+  :is(.cards-product.icon, .cards-product.icon .prosemirror-editor) > ul,
+  :is(.cards-product.promo, .cards-product.promo .prosemirror-editor) > ul {
     grid-template-columns: repeat(4, 1fr);
     padding-right: 20px;
     padding-left: 20px;
   }
 
-  .feature-card.icon .feature-card-item,
-  .feature-card.promo .feature-card-item {
+  .cards-product.icon .cards-product-item,
+  .cards-product.promo .cards-product-item {
     grid-column: span 2;
   }
 
-  .feature-card.icon .feature-card-item:last-child:nth-child(odd),
-  .feature-card.promo .feature-card-item:last-child:nth-child(odd) {
+  .cards-product.icon .cards-product-item:last-child:nth-child(odd),
+  .cards-product.promo .cards-product-item:last-child:nth-child(odd) {
     grid-column: 2 / span 2;
   }
 }
 
 @media (width >= 1200px) {
-  :is(.feature-card.icon, .feature-card.icon .prosemirror-editor) > ul,
-  :is(.feature-card.promo, .feature-card.promo .prosemirror-editor) > ul {
+  :is(.cards-product.icon, .cards-product.icon .prosemirror-editor) > ul,
+  :is(.cards-product.promo, .cards-product.promo .prosemirror-editor) > ul {
     grid-template-columns: repeat(3, minmax(0, 356px));
     justify-content: center;
     padding-right: 0;
     padding-left: 0;
   }
 
-  .feature-card.icon .feature-card-item,
-  .feature-card.promo .feature-card-item,
-  .feature-card.icon .feature-card-item:last-child:nth-child(odd),
-  .feature-card.promo .feature-card-item:last-child:nth-child(odd) {
+  .cards-product.icon .cards-product-item,
+  .cards-product.promo .cards-product-item,
+  .cards-product.icon .cards-product-item:last-child:nth-child(odd),
+  .cards-product.promo .cards-product-item:last-child:nth-child(odd) {
     grid-column: auto;
   }
 
   /* thin divider 12px left of every card that is not first in its row */
-  .feature-card.icon .feature-card-item:not(:nth-child(3n + 1))::before {
+  .cards-product.icon .cards-product-item:not(:nth-child(3n + 1))::before {
     content: "";
     position: absolute;
     top: 0;

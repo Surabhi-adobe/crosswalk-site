@@ -2,16 +2,16 @@
   "status": "success",
   "url": "https://www.jackson.com/",
   "path": "index",
-  "timestamp": "2026-12-01T15:36:54.661Z",
+  "timestamp": "2026-12-02T16:16:44.384Z",
   "title": "Jackson - Clarity for all | Jackson",
   "template": "home",
   "blocks": [
-    "hero-tabs",
-    "spotlight",
-    "media-highlight",
-    "feature-card",
-    "feature-card",
+    "tabs-content",
+    "hero-banner",
+    "column-icon",
+    "cards-product",
+    "cards-product",
     "stat-spotlight"
   ],
-  "importScript": "dd13ad662db5"
+  "importScript": "7efae6de3b45"
 }

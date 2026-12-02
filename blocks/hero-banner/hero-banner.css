@@ -1,12 +1,12 @@
-/* Spotlight: background image area with a white content box */
+/* Hero Banner: background image area with a white content box */
 
 /* the source area spans the viewport (up to 1480px) with 20px gutters at every width */
-main > .section > .spotlight-wrapper {
+main > .section > .hero-banner-wrapper {
   max-width: 1480px;
   padding-inline: 20px;
 }
 
-.spotlight {
+.hero-banner {
   position: relative;
   display: flex;
   align-items: center;
@@ -15,29 +15,29 @@ main > .section > .spotlight-wrapper {
   min-height: 536px;
 }
 
-.spotlight.right {
+.hero-banner.right {
   justify-content: flex-end;
 }
 
-.spotlight .spotlight-media {
+.hero-banner .hero-banner-media {
   position: absolute;
   inset: 0;
   line-height: 0;
 }
 
-.spotlight .spotlight-media picture,
-.spotlight .spotlight-media img {
+.hero-banner .hero-banner-media picture,
+.hero-banner .hero-banner-media img {
   display: block;
   width: 100%;
   height: 100%;
 }
 
-.spotlight .spotlight-media img {
+.hero-banner .hero-banner-media img {
   object-fit: cover;
   object-position: 100% 50%;
 }
 
-.spotlight .spotlight-content {
+.hero-banner .hero-banner-content {
   position: relative;
   box-sizing: border-box;
   flex: 1 1 auto;
@@ -52,7 +52,7 @@ main > .section > .spotlight-wrapper {
 }
 
 /* flex column keeps heading and paragraph margins from collapsing */
-.spotlight .spotlight-text {
+.hero-banner .hero-banner-text {
   display: flex;
   flex-direction: column;
 
@@ -60,8 +60,8 @@ main > .section > .spotlight-wrapper {
   padding: 30px 30px 45px;
 }
 
-.spotlight .spotlight-text h2,
-.spotlight .spotlight-text h3 {
+.hero-banner .hero-banner-text h2,
+.hero-banner .hero-banner-text h3 {
   margin: 0 0 14px; /* 10px heading margin + 4px title wrapper on source */
   color: var(--heading-color);
   font-family: var(--heading-font-family);
@@ -70,23 +70,23 @@ main > .section > .spotlight-wrapper {
   line-height: 40px;
 }
 
-.spotlight .spotlight-text p {
+.hero-banner .hero-banner-text p {
   margin: 15px 0 0;
   color: var(--text-color);
   font-size: 20px;
   line-height: 20.8px;
 }
 
-.spotlight .spotlight-cta {
+.hero-banner .hero-banner-cta {
   padding: 0 30px 30px;
 }
 
-.spotlight .spotlight-cta p,
-.spotlight .spotlight-cta p.button-wrapper {
+.hero-banner .hero-banner-cta p,
+.hero-banner .hero-banner-cta p.button-wrapper {
   margin: 5px 0;
 }
 
-main .spotlight a.button:any-link {
+main .hero-banner a.button:any-link {
   width: 100%;
   border: 2px solid transparent;
   border-radius: 0;
@@ -99,51 +99,51 @@ main .spotlight a.button:any-link {
   text-transform: uppercase;
 }
 
-main .spotlight a.button:any-link:hover,
-main .spotlight a.button:any-link:focus-visible {
+main .hero-banner a.button:any-link:hover,
+main .hero-banner a.button:any-link:focus-visible {
   border-color: var(--brand-gray);
   background-color: var(--brand-plum);
   color: #fff;
 }
 
 /* no image: plain white box without the image area */
-.spotlight.no-image {
+.hero-banner.no-image {
   min-height: 0;
 }
 
-.spotlight.no-image .spotlight-content {
+.hero-banner.no-image .hero-banner-content {
   margin: 0;
 }
 
 @media (width >= 600px) {
-  .spotlight .spotlight-content {
+  .hero-banner .hero-banner-content {
     margin: 20px 65px;
   }
 
-  .spotlight .spotlight-text h2,
-  .spotlight .spotlight-text h3 {
+  .hero-banner .hero-banner-text h2,
+  .hero-banner .hero-banner-text h3 {
     font-size: 40px;
     line-height: 50px;
   }
 
-  .spotlight .spotlight-text p {
+  .hero-banner .hero-banner-text p {
     line-height: 26px;
   }
 
-  main .spotlight a.button:any-link {
+  main .hero-banner a.button:any-link {
     width: auto;
     line-height: 26px;
   }
 }
 
 @media (width >= 900px) {
-  .spotlight .spotlight-media img {
+  .hero-banner .hero-banner-media img {
     object-position: 50% 50%;
   }
 }
 
 @media (width >= 1025px) {
-  .spotlight .spotlight-content {
+  .hero-banner .hero-banner-content {
     flex: 0 0 41%;
   }
 }

@@ -1,12 +1,12 @@
-# feature-card
+# cards-product
 
 Custom **cards** block. Responsive grid (1/2/3 columns) of feature cards with icon/image, title, description and optional link.
 
 ## Authoring
 
-Model: `feature-card-item` (container block, one item per card)
+Model: `cards-product-item` (container block, one item per card)
 
-| Feature Card |  |  |  |
+| Cards Product |  |  |  |
 | --- | --- | --- | --- |
 | icon/image | title | description | link |
 
@@ -23,4 +23,4 @@ Icon and Promo lay out 1 column below 900px, 2 + 1 (third centered) from 900px a
 ## Universal Editor fields
 
 - Block: **Style** (multiselect: Centered, Icon, Promo)
-- Feature Card Item: **Icon / Image**, **Image Alt Text**, **Title**, **Description** (richtext), **Link**, **Link Text**
+- Cards Product Item: **Icon / Image**, **Image Alt Text**, **Title**, **Description** (richtext), **Link**, **Link Text**

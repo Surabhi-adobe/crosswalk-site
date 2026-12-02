@@ -6,7 +6,7 @@
   "contentPattern": "Container block; one row per article with cells: image | meta (category, date) | title | body (excerpt richtext + card link, which becomes the whole-card link).",
   "options": [],
   "usage": "Blog, news or resource listings and related-article rails.",
-  "reuseGuidance": "Use for editorial teasers. For feature/benefit grids with icons use feature-card.",
+  "reuseGuidance": "Use for editorial teasers. For feature/benefit grids with icons use cards-product.",
   "memberVariantIds": [],
   "sourceUrl": "https://www.jackson.com/your-financial-future/educational-resources.html"
 }

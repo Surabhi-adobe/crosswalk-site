@@ -1,9 +1,9 @@
 {
-  "variantName": "hero-tabs",
+  "variantName": "tabs-content",
   "baseBlock": "tabs",
-  "canonicalModel": "hero-tabs-item",
+  "canonicalModel": "tabs-content-item",
   "visualCharacteristics": "Full-bleed photo background with a white content panel (1px #dadada border, 30px padding, up to 762px wide) overlaid on the left from 600px up; on mobile the image sits on top and the panel below. Panel: red serif h1, body copy, uppercase underlined CTA with a red circled arrow. Tab bar of equal-width tabs under the image: active tab white with grey #474546 text, inactive tabs red #eb0028 with white text. Clicking a tab swaps the panel copy while the background image stays.",
-  "contentPattern": "Container block. Block fields: image (shared background) + imageAlt. One hero-tabs-item per tab with cells: label (richtext, keeps sup marks) | title (rendered as h1) | description (richtext) | link + linkText. Implements the WAI-ARIA tabs pattern (tablist/tab/tabpanel, roving tabindex, Arrow/Home/End keys).",
+  "contentPattern": "Container block. Block fields: image (shared background) + imageAlt. One tabs-content-item per tab with cells: label (richtext, keeps sup marks) | title (rendered as h1) | description (richtext) | link + linkText. Implements the WAI-ARIA tabs pattern (tablist/tab/tabpanel, roving tabindex, Arrow/Home/End keys).",
   "options": [],
   "usage": "Homepage hero that presents several product suites (e.g. Jackson Market Link Pro Suite, Jackson Income Assurance Suite, Performance center) over one shared background image.",
   "reuseGuidance": "Use for a single-image hero with switchable messages. For a static hero use hero; for in-page tabbed content without a hero image use tabs.",

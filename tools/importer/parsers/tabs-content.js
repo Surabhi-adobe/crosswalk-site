@@ -2,8 +2,8 @@
 /* global WebImporter */
 
 /**
- * Parser for hero-tabs. Source: https://www.jackson.com/ (.hero-space.v3)
- * Model: container block `hero-tabs` (image, imageAlt) with `hero-tabs-item`
+ * Parser for tabs-content. Source: https://www.jackson.com/ (.hero-space.v3)
+ * Model: container block `tabs-content` (image, imageAlt) with `tabs-content-item`
  * children (label, title, description, link, linkText).
  *
  * Block row (1 cell): shared background image (alt -> imageAlt).
@@ -99,6 +99,6 @@ export default function parse(element, { document }) {
     cells.push([labelFrag, titleFrag, descFrag, linkFrag]);
   }
 
-  const block = WebImporter.Blocks.createBlock(document, { name: 'hero-tabs', cells });
+  const block = WebImporter.Blocks.createBlock(document, { name: 'tabs-content', cells });
   element.replaceWith(block);
 }

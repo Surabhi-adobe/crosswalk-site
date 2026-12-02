@@ -1,7 +1,7 @@
 {
-  "variantName": "feature-card",
+  "variantName": "cards-product",
   "baseBlock": "cards",
-  "canonicalModel": "feature-card-item",
+  "canonicalModel": "cards-product-item",
   "visualCharacteristics": "Responsive grid (1/2/3 columns) of bordered cards, each with a small icon or image, a heading, a short description and an optional button link. Option icon: three centered cards in a row separated by thin grey vertical dividers, no card background; red line icon on top, plum serif title, description and an underlined uppercase circled-arrow link. Option promo: cards with a photo on top and a dark plum #3b052e body, taupe serif title, white centered description and a red filled uppercase button pinned to the bottom. Icon and promo lay out 3 across from 1200px, 2 + 1 (third centered) from 900px, 1 column below 900px.",
   "contentPattern": "Container block; one row per card with cells: image (icon) | title | description (richtext) | link.",
   "options": [

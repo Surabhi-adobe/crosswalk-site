@@ -16,14 +16,14 @@
       "cards",
       "columns",
       "fragment",
-      "feature-card",
+      "cards-product",
       "article-card",
       "product-line-card",
       "accordion",
       "tabs",
-      "hero-tabs",
-      "spotlight",
-      "media-highlight",
+      "tabs-content",
+      "hero-banner",
+      "column-icon",
       "stat-spotlight"
     ]
   },
@@ -37,6 +37,12 @@
     "id": "article-card",
     "components": [
       "article-card-item"
+    ]
+  },
+  {
+    "id": "cards-product",
+    "components": [
+      "cards-product-item"
     ]
   },
   {
@@ -61,18 +67,6 @@
     ]
   },
   {
-    "id": "feature-card",
-    "components": [
-      "feature-card-item"
-    ]
-  },
-  {
-    "id": "hero-tabs",
-    "components": [
-      "hero-tabs-item"
-    ]
-  },
-  {
     "id": "product-line-card",
     "components": [
       "product-line-card-item"
@@ -82,6 +76,12 @@
     "id": "stat-spotlight",
     "components": [
       "stat-spotlight-item"
+    ]
+  },
+  {
+    "id": "tabs-content",
+    "components": [
+      "tabs-content-item"
     ]
   },
   {

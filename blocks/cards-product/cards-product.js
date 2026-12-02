@@ -27,7 +27,7 @@ export default function decorate(block) {
 
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
-    li.className = 'feature-card-item';
+    li.className = 'cards-product-item';
     moveInstrumentation(row, li);
 
     const cells = [...row.children];
@@ -36,12 +36,12 @@ export default function decorate(block) {
     const titleCell = cells.length >= 4 ? cells[1] : null;
 
     if (imageCell) {
-      imageCell.className = 'feature-card-image';
+      imageCell.className = 'cards-product-image';
       li.append(imageCell);
     }
 
     const body = document.createElement('div');
-    body.className = 'feature-card-body';
+    body.className = 'cards-product-body';
     let hasTitle = false;
 
     cells.filter((cell) => cell !== imageCell).forEach((cell) => {
@@ -51,24 +51,24 @@ export default function decorate(block) {
       const isTitle = titleCell ? cell === titleCell : (!hasTitle && !onlyLink);
 
       if (onlyLink && !isTitle) {
-        cell.className = 'feature-card-cta';
+        cell.className = 'cards-product-cta';
         cell.querySelectorAll('a').forEach((a) => a.classList.add('button'));
         body.append(cell);
       } else if (isTitle) {
         hasTitle = true;
         const existing = cell.querySelector('h1, h2, h3, h4, h5, h6');
         if (existing) {
-          existing.classList.add('feature-card-title');
+          existing.classList.add('cards-product-title');
           body.append(existing);
           return;
         }
         const heading = document.createElement('h3');
         moveInstrumentation(cell, heading);
-        heading.className = 'feature-card-title';
+        heading.className = 'cards-product-title';
         heading.textContent = cell.textContent.trim();
         body.append(heading);
       } else {
-        cell.className = 'feature-card-description';
+        cell.className = 'cards-product-description';
         body.append(cell);
       }
     });

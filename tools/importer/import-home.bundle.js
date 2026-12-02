@@ -41,7 +41,7 @@ var CustomImportScript = (() => {
     default: () => import_home_default
   });
 
-  // tools/importer/parsers/hero-tabs.js
+  // tools/importer/parsers/tabs-content.js
   function hint(frag, name, document) {
     frag.appendChild(document.createComment(` field:${name} `));
   }
@@ -112,11 +112,11 @@ var CustomImportScript = (() => {
       }
       cells.push([labelFrag, titleFrag, descFrag, linkFrag]);
     }
-    const block = WebImporter.Blocks.createBlock(document, { name: "hero-tabs", cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: "tabs-content", cells });
     element.replaceWith(block);
   }
 
-  // tools/importer/parsers/spotlight.js
+  // tools/importer/parsers/hero-banner.js
   function hint2(frag, name, document) {
     frag.appendChild(document.createComment(` field:${name} `));
   }
@@ -191,11 +191,11 @@ var CustomImportScript = (() => {
       linkFrag.appendChild(a);
     }
     cells.push([linkFrag]);
-    const block = WebImporter.Blocks.createBlock(document, { name: "spotlight", cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: "hero-banner", cells });
     element.replaceWith(block);
   }
 
-  // tools/importer/parsers/media-highlight.js
+  // tools/importer/parsers/column-icon.js
   function hint3(frag, name, document) {
     frag.appendChild(document.createComment(` field:${name} `));
   }
@@ -237,11 +237,11 @@ var CustomImportScript = (() => {
       imageFrag.appendChild(img);
     }
     cells.push([imageFrag]);
-    const block = WebImporter.Blocks.createBlock(document, { name: "media-highlight", cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: "column-icon", cells });
     element.replaceWith(block);
   }
 
-  // tools/importer/parsers/feature-card.js
+  // tools/importer/parsers/cards-product.js
   function hint4(frag, name, document) {
     frag.appendChild(document.createComment(` field:${name} `));
   }
@@ -293,7 +293,7 @@ var CustomImportScript = (() => {
       }
       cells.push([imageFrag, titleFrag, descFrag, linkFrag]);
     });
-    const block = WebImporter.Blocks.createBlock(document, { name: `feature-card (${option})`, cells });
+    const block = WebImporter.Blocks.createBlock(document, { name: `cards-product (${option})`, cells });
     element.replaceWith(block);
   }
 
@@ -537,26 +537,26 @@ var CustomImportScript = (() => {
     "urlPattern": "/",
     "blocks": [
       {
-        "name": "hero-tabs",
+        "name": "tabs-content",
         "instances": [
           ".hero-space.v3",
           ".hero-space"
         ]
       },
       {
-        "name": "spotlight",
+        "name": "hero-banner",
         "instances": [
           ".spotlight"
         ]
       },
       {
-        "name": "media-highlight",
+        "name": "column-icon",
         "instances": [
           ".comparison-highlight-layout"
         ]
       },
       {
-        "name": "feature-card",
+        "name": "cards-product",
         "instances": [
           ".cta-icon-card-wrapper",
           ".promo-card-wrapper"
@@ -579,7 +579,7 @@ var CustomImportScript = (() => {
         ],
         "style": null,
         "blocks": [
-          "hero-tabs"
+          "tabs-content"
         ],
         "defaultContent": []
       },
@@ -591,7 +591,7 @@ var CustomImportScript = (() => {
         ],
         "style": null,
         "blocks": [
-          "spotlight"
+          "hero-banner"
         ],
         "defaultContent": []
       },
@@ -603,7 +603,7 @@ var CustomImportScript = (() => {
         ],
         "style": null,
         "blocks": [
-          "media-highlight"
+          "column-icon"
         ],
         "defaultContent": []
       },
@@ -627,7 +627,7 @@ var CustomImportScript = (() => {
         ],
         "style": null,
         "blocks": [
-          "feature-card"
+          "cards-product"
         ],
         "defaultContent": [
           ".layout-container > .content-area > h3"
@@ -653,7 +653,7 @@ var CustomImportScript = (() => {
         ],
         "style": null,
         "blocks": [
-          "feature-card"
+          "cards-product"
         ],
         "defaultContent": [
           ".layout-container > .content-area > h3"
@@ -686,10 +686,10 @@ var CustomImportScript = (() => {
     ]
   };
   var parsers = {
-    "hero-tabs": parse,
-    "spotlight": parse2,
-    "media-highlight": parse3,
-    "feature-card": parse4,
+    "tabs-content": parse,
+    "hero-banner": parse2,
+    "column-icon": parse3,
+    "cards-product": parse4,
     "stat-spotlight": parse5
   };
   var sectionTransformers = [transform2];

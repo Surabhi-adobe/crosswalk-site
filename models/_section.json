@@ -55,14 +55,14 @@
         "cards",
         "columns",
         "fragment",
-        "feature-card",
+        "cards-product",
         "article-card",
         "product-line-card",
         "accordion",
         "tabs",
-        "hero-tabs",
-        "spotlight",
-        "media-highlight",
+        "tabs-content",
+        "hero-banner",
+        "column-icon",
         "stat-spotlight"
       ]
     }

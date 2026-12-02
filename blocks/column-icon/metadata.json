@@ -1,5 +1,5 @@
 {
-  "variantName": "media-highlight",
+  "variantName": "column-icon",
   "baseBlock": "columns",
   "canonicalModel": "standalone",
   "visualCharacteristics": "Inset sand #f8f5f4 panel (20px padding) with two equal columns from 1200px: text on the left (plum serif h2, paragraph, list with red round bullets, uppercase underlined CTA with a red circled arrow) and an image on the right. Below 1200px the columns stack, text first.",
@@ -11,6 +11,6 @@
     }
   ],
   "usage": "Explainer panel pairing a short pitch and benefit list with a supporting photo (e.g. \"Can an annuity help you reach your goals?\").",
-  "reuseGuidance": "Use for one text-and-image pair with an arrow link. For multiple columns of mixed content use columns; for a message over a background image use spotlight.",
+  "reuseGuidance": "Use for one text-and-image pair with an arrow link. For multiple columns of mixed content use columns; for a message over a background image use hero-banner.",
   "memberVariantIds": []
 }

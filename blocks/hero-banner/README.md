@@ -1,12 +1,12 @@
-# spotlight
+# hero-banner
 
 Custom **hero** block. A 536px-tall background image area (20px page gutters) with a white content box (heading, text, primary button) vertically centred over it at every width: 41% wide above 1024px, full width (65px side insets) below, 20px insets on mobile.
 
 ## Authoring
 
-Model: `spotlight` (simple block)
+Model: `hero-banner` (simple block)
 
-| Spotlight |
+| Hero Banner |
 | --- |
 | background image |
 | text (h2 + paragraph) |

@@ -1,10 +1,10 @@
 /* eslint-disable */
 /* global WebImporter */
 
-import heroTabsParser from './parsers/hero-tabs.js';
-import spotlightParser from './parsers/spotlight.js';
-import mediaHighlightParser from './parsers/media-highlight.js';
-import featureCardParser from './parsers/feature-card.js';
+import tabsContentParser from './parsers/tabs-content.js';
+import heroBannerParser from './parsers/hero-banner.js';
+import columnIconParser from './parsers/column-icon.js';
+import cardsProductParser from './parsers/cards-product.js';
 import statSpotlightParser from './parsers/stat-spotlight.js';
 import cleanupTransformer from './transformers/jackson-cleanup.js';
 import sectionsTransformer from './transformers/jackson-sections.js';
@@ -19,26 +19,26 @@ const PAGE_TEMPLATE = {
   "urlPattern": "/",
   "blocks": [
     {
-      "name": "hero-tabs",
+      "name": "tabs-content",
       "instances": [
         ".hero-space.v3",
         ".hero-space"
       ]
     },
     {
-      "name": "spotlight",
+      "name": "hero-banner",
       "instances": [
         ".spotlight"
       ]
     },
     {
-      "name": "media-highlight",
+      "name": "column-icon",
       "instances": [
         ".comparison-highlight-layout"
       ]
     },
     {
-      "name": "feature-card",
+      "name": "cards-product",
       "instances": [
         ".cta-icon-card-wrapper",
         ".promo-card-wrapper"
@@ -61,7 +61,7 @@ const PAGE_TEMPLATE = {
       ],
       "style": null,
       "blocks": [
-        "hero-tabs"
+        "tabs-content"
       ],
       "defaultContent": []
     },
@@ -73,7 +73,7 @@ const PAGE_TEMPLATE = {
       ],
       "style": null,
       "blocks": [
-        "spotlight"
+        "hero-banner"
       ],
       "defaultContent": []
     },
@@ -85,7 +85,7 @@ const PAGE_TEMPLATE = {
       ],
       "style": null,
       "blocks": [
-        "media-highlight"
+        "column-icon"
       ],
       "defaultContent": []
     },
@@ -109,7 +109,7 @@ const PAGE_TEMPLATE = {
       ],
       "style": null,
       "blocks": [
-        "feature-card"
+        "cards-product"
       ],
       "defaultContent": [
         ".layout-container > .content-area > h3"
@@ -135,7 +135,7 @@ const PAGE_TEMPLATE = {
       ],
       "style": null,
       "blocks": [
-        "feature-card"
+        "cards-product"
       ],
       "defaultContent": [
         ".layout-container > .content-area > h3"
@@ -169,10 +169,10 @@ const PAGE_TEMPLATE = {
 };
 
 const parsers = {
-  'hero-tabs': heroTabsParser,
-  'spotlight': spotlightParser,
-  'media-highlight': mediaHighlightParser,
-  'feature-card': featureCardParser,
+  'tabs-content': tabsContentParser,
+  'hero-banner': heroBannerParser,
+  'column-icon': columnIconParser,
+  'cards-product': cardsProductParser,
   'stat-spotlight': statSpotlightParser,
 };
 // Late transformers change the DOM (section <hr> markers, shared fragments), so their beforeTransform

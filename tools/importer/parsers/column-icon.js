@@ -2,8 +2,8 @@
 /* global WebImporter */
 
 /**
- * Parser for media-highlight. Source: https://www.jackson.com/ (.comparison-highlight-layout)
- * Model: simple block `media-highlight` (text, link, linkText, image, imageAlt, classes).
+ * Parser for column-icon. Source: https://www.jackson.com/ (.comparison-highlight-layout)
+ * Model: simple block `column-icon` (text, link, linkText, image, imageAlt, classes).
  * Rows (1 cell each): text | link | image. No class (image right default).
  */
 
@@ -59,6 +59,6 @@ export default function parse(element, { document }) {
   }
   cells.push([imageFrag]);
 
-  const block = WebImporter.Blocks.createBlock(document, { name: 'media-highlight', cells });
+  const block = WebImporter.Blocks.createBlock(document, { name: 'column-icon', cells });
   element.replaceWith(block);
 }

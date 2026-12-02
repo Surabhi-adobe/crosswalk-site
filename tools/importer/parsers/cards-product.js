@@ -2,10 +2,10 @@
 /* global WebImporter */
 
 /**
- * Parser for feature-card. Source: https://www.jackson.com/
+ * Parser for cards-product. Source: https://www.jackson.com/
  * Instances: .cta-icon-card-wrapper -> option "icon", .promo-card-wrapper -> option "promo"
  * (block `classes` multiselect, expressed as the block-name variant).
- * Model: container block `feature-card` with `feature-card-item` children
+ * Model: container block `cards-product` with `cards-product-item` children
  * (image, imageAlt, title, description, link, linkText).
  * Item rows (4 cells): image | title | description | link.
  * The section h3 is default content and is not part of the block.
@@ -75,6 +75,6 @@ export default function parse(element, { document }) {
     cells.push([imageFrag, titleFrag, descFrag, linkFrag]);
   });
 
-  const block = WebImporter.Blocks.createBlock(document, { name: `feature-card (${option})`, cells });
+  const block = WebImporter.Blocks.createBlock(document, { name: `cards-product (${option})`, cells });
   element.replaceWith(block);
 }

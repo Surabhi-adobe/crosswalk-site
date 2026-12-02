@@ -15,47 +15,42 @@ function optimizeImages(root) {
   root.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    const optimized = createOptimizedPicture(img.src, img.alt, false, [
-      { media: '(min-width: 600px)', width: '2000' },
-      { width: '750' },
-    ]);
+    const optimized = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
     moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
 }
 
 /**
- * Turns the link cell into a primary button. Other-site links open in a new tab.
+ * Turns the link cell into an arrow call-to-action link.
  * @param {Element} cell link cell
  */
 function decorateCta(cell) {
-  cell.className = 'spotlight-cta';
+  cell.className = 'column-icon-cta';
+  cell.querySelectorAll('.button-wrapper, .button-container').forEach((el) => {
+    el.classList.remove('button-wrapper', 'button-container');
+  });
   cell.querySelectorAll('a').forEach((a) => {
-    a.classList.remove('secondary', 'accent');
-    a.classList.add('button', 'primary');
-    a.closest('p')?.classList.add('button-wrapper');
-    const url = new URL(a.href, window.location.href);
-    if (url.origin !== window.location.origin) {
-      a.target = '_blank';
-      a.rel = 'noopener';
-    }
+    a.classList.remove('button', 'primary', 'secondary', 'accent');
+    a.classList.add('column-icon-link');
   });
 }
 
 /**
- * Spotlight block: a background image with a white content box
- * (heading, text, button) aligned left, or right with the "right" option.
- * Rows (single cell each): image | text | link
+ * Media highlight block: a two-column panel with text (heading, paragraph,
+ * list, arrow CTA) and an image; image on the right by default,
+ * on the left with the "image-left" option.
+ * Rows (single cell each): text | link | image
  * Rows are matched by content: the picture row is the image,
  * a link-only row the CTA, anything else the text.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  const media = document.createElement('div');
-  media.className = 'spotlight-media';
-
   const content = document.createElement('div');
-  content.className = 'spotlight-content';
+  content.className = 'column-icon-content';
+
+  const media = document.createElement('div');
+  media.className = 'column-icon-media';
 
   [...block.children].forEach((row) => {
     const cell = row.firstElementChild;
@@ -67,14 +62,14 @@ export default function decorate(block) {
       decorateCta(cell);
       content.append(cell);
     } else if (cell.textContent.trim()) {
-      cell.className = 'spotlight-text';
+      cell.className = 'column-icon-text';
       content.append(cell);
     }
   });
 
   optimizeImages(media);
   if (media.children.length) {
-    block.replaceChildren(media, content);
+    block.replaceChildren(content, media);
   } else {
     block.classList.add('no-image');
     block.replaceChildren(content);

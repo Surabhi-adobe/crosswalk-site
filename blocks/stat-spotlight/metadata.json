@@ -6,6 +6,6 @@
   "contentPattern": "Container block. Block fields: text (richtext: h2 + paragraph with sup) | primaryLink + primaryLinkText | secondaryLink + secondaryLinkText. One stat-spotlight-item per figure with cells: value (text) | label (richtext, keeps sup).",
   "options": [],
   "usage": "Company proof-point panel pairing a short brand message and two calls to action with headline figures (e.g. \"The Jackson difference\": total assets, U.S. associates, charitable donations).",
-  "reuseGuidance": "Use when a message is supported by two to four key figures. For a plain text-and-image pair use media-highlight; for feature grids use feature-card.",
+  "reuseGuidance": "Use when a message is supported by two to four key figures. For a plain text-and-image pair use column-icon; for feature grids use cards-product.",
   "memberVariantIds": []
 }

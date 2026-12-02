@@ -31,7 +31,7 @@ function optimizeImages(root) {
 function buildTitle(cell) {
   const existing = cell.querySelector('h1, h2, h3, h4, h5, h6');
   const heading = document.createElement('h1');
-  heading.className = 'hero-tabs-title';
+  heading.className = 'tabs-content-title';
   moveInstrumentation(cell, heading);
   const source = existing || cell.querySelector('p') || cell;
   heading.append(...source.childNodes);
@@ -43,13 +43,13 @@ function buildTitle(cell) {
  * @param {Element} cell link cell
  */
 function decorateCta(cell) {
-  cell.className = 'hero-tabs-cta';
+  cell.className = 'tabs-content-cta';
   cell.querySelectorAll('.button-wrapper, .button-container').forEach((el) => {
     el.classList.remove('button-wrapper', 'button-container');
   });
   cell.querySelectorAll('a').forEach((a) => {
     a.classList.remove('button', 'primary', 'secondary', 'accent');
-    a.classList.add('hero-tabs-link');
+    a.classList.add('tabs-content-link');
   });
 }
 
@@ -60,12 +60,12 @@ function decorateCta(cell) {
  * @param {boolean} focus Whether to move focus to the tab
  */
 function activateTab(block, tab, focus = false) {
-  block.querySelectorAll('.hero-tabs-tab').forEach((t) => {
+  block.querySelectorAll('.tabs-content-tab').forEach((t) => {
     const selected = t === tab;
     t.setAttribute('aria-selected', selected);
     t.tabIndex = selected ? 0 : -1;
   });
-  block.querySelectorAll('.hero-tabs-panel').forEach((panel) => {
+  block.querySelectorAll('.tabs-content-panel').forEach((panel) => {
     panel.hidden = panel.id !== tab.getAttribute('aria-controls');
   });
   if (focus) tab.focus();
@@ -80,17 +80,17 @@ function activateTab(block, tab, focus = false) {
  */
 export default function decorate(block) {
   heroTabsCount += 1;
-  const prefix = `hero-tabs-${heroTabsCount}`;
+  const prefix = `tabs-content-${heroTabsCount}`;
 
   const media = document.createElement('div');
-  media.className = 'hero-tabs-media';
+  media.className = 'tabs-content-media';
 
   const tablist = document.createElement('div');
-  tablist.className = 'hero-tabs-list';
+  tablist.className = 'tabs-content-list';
   tablist.setAttribute('role', 'tablist');
 
   const panels = document.createElement('div');
-  panels.className = 'hero-tabs-panels';
+  panels.className = 'tabs-content-panels';
 
   let index = 0;
   [...block.children].forEach((row) => {
@@ -109,7 +109,7 @@ export default function decorate(block) {
     index += 1;
 
     const panel = document.createElement('div');
-    panel.className = 'hero-tabs-panel';
+    panel.className = 'tabs-content-panel';
     panel.id = panelId;
     panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('aria-labelledby', tabId);
@@ -118,7 +118,7 @@ export default function decorate(block) {
 
     if (!isEmpty(titleCell)) panel.append(buildTitle(titleCell));
     if (!isEmpty(descCell)) {
-      descCell.className = 'hero-tabs-description';
+      descCell.className = 'tabs-content-description';
       panel.append(descCell);
     }
     if (linkCell?.querySelector('a')) {
@@ -128,7 +128,7 @@ export default function decorate(block) {
 
     const tab = document.createElement('button');
     tab.type = 'button';
-    tab.className = 'hero-tabs-tab';
+    tab.className = 'tabs-content-tab';
     tab.id = tabId;
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', panelId);
@@ -145,7 +145,7 @@ export default function decorate(block) {
   });
 
   tablist.addEventListener('keydown', (e) => {
-    const tabs = [...tablist.querySelectorAll('.hero-tabs-tab')];
+    const tabs = [...tablist.querySelectorAll('.tabs-content-tab')];
     const current = tabs.indexOf(document.activeElement);
     if (current < 0) return;
     let next;
@@ -162,18 +162,18 @@ export default function decorate(block) {
   if (!media.children.length) block.classList.add('no-image');
 
   const stage = document.createElement('div');
-  stage.className = 'hero-tabs-stage';
+  stage.className = 'tabs-content-stage';
   stage.append(media, panels);
   block.replaceChildren(stage, tablist);
   // a single panel needs no tab bar
   if (tablist.children.length < 2) tablist.hidden = true;
 
-  const first = tablist.querySelector('.hero-tabs-tab');
+  const first = tablist.querySelector('.tabs-content-tab');
   if (first) activateTab(block, first);
 
   // Universal Editor: show the panel of whatever the author selects
   block.addEventListener('aue:ui-select', (e) => {
-    const panel = e.target.closest?.('.hero-tabs-panel');
+    const panel = e.target.closest?.('.tabs-content-panel');
     if (!panel || !e.detail?.selected) return;
     const tab = tablist.querySelector(`[aria-controls="${panel.id}"]`);
     if (tab) activateTab(block, tab);

@@ -1,31 +1,31 @@
 {
   "definitions": [
     {
-      "title": "Feature Card",
-      "id": "feature-card",
+      "title": "Tabs Content",
+      "id": "tabs-content",
       "plugins": {
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block",
             "template": {
-              "name": "Feature Card",
-              "model": "feature-card",
-              "filter": "feature-card"
+              "name": "Tabs Content",
+              "model": "tabs-content",
+              "filter": "tabs-content"
             }
           }
         }
       }
     },
     {
-      "title": "Feature Card Item",
-      "id": "feature-card-item",
+      "title": "Tabs Content Item",
+      "id": "tabs-content-item",
       "plugins": {
         "xwalk": {
           "page": {
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
-              "name": "Feature Card Item",
-              "model": "feature-card-item"
+              "name": "Tabs Content Item",
+              "model": "tabs-content-item"
             }
           }
         }
@@ -34,38 +34,13 @@
   ],
   "models": [
     {
-      "id": "feature-card",
-      "fields": [
-        {
-          "component": "multiselect",
-          "name": "classes",
-          "label": "Style",
-          "valueType": "string",
-          "options": [
-            {
-              "name": "Centered",
-              "value": "centered"
-            },
-            {
-              "name": "Icon",
-              "value": "icon"
-            },
-            {
-              "name": "Promo",
-              "value": "promo"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "feature-card-item",
+      "id": "tabs-content",
       "fields": [
         {
           "component": "reference",
           "valueType": "string",
           "name": "image",
-          "label": "Icon / Image",
+          "label": "Background Image",
           "multi": false
         },
         {
@@ -73,6 +48,18 @@
           "valueType": "string",
           "name": "imageAlt",
           "label": "Image Alt Text",
+          "value": ""
+        }
+      ]
+    },
+    {
+      "id": "tabs-content-item",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "label",
+          "label": "Tab Label",
           "value": ""
         },
         {
@@ -106,9 +93,9 @@
   ],
   "filters": [
     {
-      "id": "feature-card",
+      "id": "tabs-content",
       "components": [
-        "feature-card-item"
+        "tabs-content-item"
       ]
     }
   ]

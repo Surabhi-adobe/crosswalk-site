@@ -1,12 +1,12 @@
-# media-highlight
+# column-icon
 
 Custom **columns** block. A sand panel with text (heading, paragraph, bulleted list, arrow link) and an image in two equal columns from 1200px; stacked text-first below.
 
 ## Authoring
 
-Model: `media-highlight` (simple block)
+Model: `column-icon` (simple block)
 
-| Media Highlight |
+| Column Icon |
 | --- |
 | text (h2, paragraph, list) |
 | link |

@@ -15,42 +15,47 @@ function optimizeImages(root) {
   root.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    const optimized = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
+    const optimized = createOptimizedPicture(img.src, img.alt, false, [
+      { media: '(min-width: 600px)', width: '2000' },
+      { width: '750' },
+    ]);
     moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
 }
 
 /**
- * Turns the link cell into an arrow call-to-action link.
+ * Turns the link cell into a primary button. Other-site links open in a new tab.
  * @param {Element} cell link cell
  */
 function decorateCta(cell) {
-  cell.className = 'media-highlight-cta';
-  cell.querySelectorAll('.button-wrapper, .button-container').forEach((el) => {
-    el.classList.remove('button-wrapper', 'button-container');
-  });
+  cell.className = 'hero-banner-cta';
   cell.querySelectorAll('a').forEach((a) => {
-    a.classList.remove('button', 'primary', 'secondary', 'accent');
-    a.classList.add('media-highlight-link');
+    a.classList.remove('secondary', 'accent');
+    a.classList.add('button', 'primary');
+    a.closest('p')?.classList.add('button-wrapper');
+    const url = new URL(a.href, window.location.href);
+    if (url.origin !== window.location.origin) {
+      a.target = '_blank';
+      a.rel = 'noopener';
+    }
   });
 }
 
 /**
- * Media highlight block: a two-column panel with text (heading, paragraph,
- * list, arrow CTA) and an image; image on the right by default,
- * on the left with the "image-left" option.
- * Rows (single cell each): text | link | image
+ * Hero Banner block: a background image with a white content box
+ * (heading, text, button) aligned left, or right with the "right" option.
+ * Rows (single cell each): image | text | link
  * Rows are matched by content: the picture row is the image,
  * a link-only row the CTA, anything else the text.
  * @param {Element} block The block element
  */
 export default function decorate(block) {
-  const content = document.createElement('div');
-  content.className = 'media-highlight-content';
-
   const media = document.createElement('div');
-  media.className = 'media-highlight-media';
+  media.className = 'hero-banner-media';
+
+  const content = document.createElement('div');
+  content.className = 'hero-banner-content';
 
   [...block.children].forEach((row) => {
     const cell = row.firstElementChild;
@@ -62,14 +67,14 @@ export default function decorate(block) {
       decorateCta(cell);
       content.append(cell);
     } else if (cell.textContent.trim()) {
-      cell.className = 'media-highlight-text';
+      cell.className = 'hero-banner-text';
       content.append(cell);
     }
   });
 
   optimizeImages(media);
   if (media.children.length) {
-    block.replaceChildren(content, media);
+    block.replaceChildren(media, content);
   } else {
     block.classList.add('no-image');
     block.replaceChildren(content);
